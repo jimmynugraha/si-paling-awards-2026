@@ -1456,12 +1456,12 @@
                     isVotingSectionActive = entry.isIntersecting;
                     if (!hasAutoUnlockedMusic || !soundEnabled) return;
 
-                    if (entry.isIntersecting) {
+                    if (entry.isIntersecting && hasStartedVotingDeck) {
                         musicState.mode = 'candidate';
                         const list = getOrderedCandidates();
                         const cand = list[deckIndex] || list[0];
                         if (cand) playCandidateTheme(cand, deckIndex);
-                    } else if (entry.boundingClientRect.top > 0) {
+                    } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
                         // Scrolled back up above voting section -> resume opening song
                         playOpeningTheme();
                     }
@@ -1473,7 +1473,7 @@
         function unlockAndAutoPlayMusic() {
             if (hasAutoUnlockedMusic || !soundEnabled) return;
             hasAutoUnlockedMusic = true;
-            if (isVotingSectionActive) {
+            if (isVotingSectionActive && hasStartedVotingDeck) {
                 musicState.mode = 'candidate';
                 const list = getOrderedCandidates();
                 const cand = list[deckIndex] || list[0];
@@ -2016,10 +2016,12 @@
         }
 
         let deckIndex = 0;
+        let hasStartedVotingDeck = false;
 
         window.jumpToCandidateCard = function(index) {
             const list = getOrderedCandidates();
             if (!list.length) return;
+            hasStartedVotingDeck = true;
             deckIndex = ((index % list.length) + list.length) % list.length;
             renderCandidates();
             const activeCand = list[deckIndex];
@@ -2030,6 +2032,10 @@
         };
 
         window.openCurrentCandidateDetail = function() {
+            if (!hasStartedVotingDeck) {
+                window.swipeDeck('left');
+                return;
+            }
             const list = getOrderedCandidates();
             const cand = list[deckIndex] || list[0];
             if (cand) openCandidateDetail(cand.id);
@@ -2038,8 +2044,39 @@
         window.swipeDeck = function(direction) {
             const list = getOrderedCandidates();
             if (!list.length) return;
-            const currentCand = list[deckIndex];
             const topCard = document.querySelector('#candidates-grid .deck-card-top');
+            const nextCard = document.querySelector('#candidates-grid .deck-card-next');
+
+            // Handle Intro Card ("Siap Voting?")
+            if (!hasStartedVotingDeck) {
+                if (direction === 'right') {
+                    showToast("Geser ke kiri untuk mulai melihat kandidat!", "info");
+                    return;
+                }
+                if (topCard) {
+                    topCard.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                    topCard.style.transform = 'translate3d(-135%, 18px, 0) rotate(-14deg)';
+                    topCard.style.opacity = '0';
+                }
+                if (nextCard) {
+                    nextCard.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                    nextCard.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                    nextCard.style.opacity = '1';
+                }
+                setTimeout(() => {
+                    hasStartedVotingDeck = true;
+                    deckIndex = 0;
+                    renderCandidates();
+                    const firstCand = list[0];
+                    if (firstCand && soundEnabled) {
+                        musicState.mode = 'candidate';
+                        playCandidateTheme(firstCand, 0);
+                    }
+                }, topCard ? 240 : 0);
+                return;
+            }
+
+            const currentCand = list[deckIndex];
 
             if (direction === 'right') {
                 if (state.isVotingClosed) {
@@ -2060,7 +2097,6 @@
             }
 
             // Swipe left -> fly out smoothly and advance to next candidate + auto-play their song
-            const nextCard = document.querySelector('#candidates-grid .deck-card-next');
             if (topCard) {
                 topCard.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
                 topCard.style.transform = 'translate3d(-135%, 18px, 0) rotate(-14deg)';
@@ -2077,6 +2113,7 @@
                 renderCandidates();
                 const nextCand = list[deckIndex];
                 if (nextCand && soundEnabled) {
+                    musicState.mode = 'candidate';
                     playCandidateTheme(nextCand, deckIndex);
                 }
             }, topCard ? 250 : 0);
@@ -2367,6 +2404,60 @@
                     </div>
                 `;
                 if (dotsEl) dotsEl.innerHTML = '';
+                return;
+            }
+
+            if (!hasStartedVotingDeck) {
+                const firstCand = list[0];
+                const backCandHtml = firstCand ? `
+                    <div style="transform: translate3d(0, 12px, 0) scale(0.95); opacity: 0.78; z-index: 9; will-change: transform, opacity;"
+                        class="deck-card-next pointer-events-none absolute inset-0 rounded-3xl overflow-hidden bg-zinc-950 border border-white/[0.12] shadow-2xl flex flex-col justify-end">
+                        <img src="${escapeHtml(firstCand.photo || getDefaultAvatar(firstCand.name))}" onerror="this.src='${getDefaultAvatar(firstCand.name)}'"
+                            alt="${escapeHtml(firstCand.name)}" decoding="async" draggable="false" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-transparent"></div>
+                        <div class="relative z-10 p-5">
+                            <h3 class="font-serif font-bold text-2xl text-[#F4F1EA]">${escapeHtml(firstCand.name)}</h3>
+                        </div>
+                    </div>
+                ` : '';
+
+                const introCardHtml = `
+                    <div onclick="swipeDeck('left')" style="transform: translate3d(0, 0, 0) scale(1); opacity: 1; z-index: 10; will-change: transform, opacity;"
+                        class="deck-card-top cursor-grab active:cursor-grabbing absolute inset-0 rounded-3xl overflow-hidden bg-gradient-to-b from-[#161513] to-[#09090B] border border-[#E5C158]/35 shadow-2xl flex flex-col items-center justify-center p-7 text-center">
+                        <div class="stamp-vote opacity-0 pointer-events-none absolute top-14 left-6 px-4 py-1.5 rounded-xl border-4 border-[#E5C158] text-[#E5C158] font-display font-extrabold text-base tracking-wider -rotate-12 bg-zinc-950/70">
+                            MULAI →
+                        </div>
+                        <div class="stamp-skip opacity-0 pointer-events-none absolute top-14 right-6 px-4 py-1.5 rounded-xl border-4 border-[#E5C158] text-[#E5C158] font-display font-extrabold text-base tracking-wider rotate-12 bg-zinc-950/70">
+                            MULAI →
+                        </div>
+
+                        <div class="w-16 h-16 rounded-2xl bg-[#E5C158]/15 border border-[#E5C158]/40 flex items-center justify-center text-[#E5C158] text-2xl mb-5">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#E5C158] mb-2">
+                            E-Voting Tim C 2026
+                        </p>
+                        <h3 class="font-display font-bold text-3xl text-[#F4F1EA] mb-3">
+                            Siap Voting?
+                        </h3>
+                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed max-w-[260px] mb-7">
+                            Kenali setiap teknisi beserta lagu temanya sebelum menentukan 1 pilihan terbaikmu.
+                        </p>
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#E5C158] text-zinc-950 font-bold text-xs shadow-lg shadow-[#E5C158]/15">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Geser ke kiri untuk mulai</span>
+                        </div>
+                    </div>
+                `;
+
+                grid.innerHTML = backCandHtml + introCardHtml;
+                if (dotsEl) {
+                    dotsEl.innerHTML = list.map((_, idx) => `
+                        <button type="button" onclick="jumpToCandidateCard(${idx})" aria-label="Kandidat ${idx + 1}"
+                            class="h-2 w-2 bg-zinc-700 hover:bg-zinc-500 rounded-full transition-all duration-300"></button>
+                    `).join('');
+                }
+                initBumbleDeckInteractions();
                 return;
             }
 
