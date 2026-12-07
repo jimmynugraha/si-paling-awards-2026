@@ -336,8 +336,8 @@
                 <span id="music-play-label"></span>
             </div>
 
-            <!-- Hidden YouTube Audio Player (200x200 offscreen so YouTube allows playback) -->
-            <div class="fixed -bottom-[240px] right-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none overflow-hidden -z-10">
+            <!-- Hidden YouTube Audio Player (top-left inside viewport so mobile never auto-scrolls) -->
+            <div inert aria-hidden="true" class="fixed top-0 left-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none overflow-hidden -z-10">
                 <div id="yt-music-player"></div>
             </div>
 
@@ -1381,16 +1381,32 @@
                 return;
             }
             if (info.url) {
-                try {
-                    if (!musicState.htmlAudio) musicState.htmlAudio = new Audio();
-                    musicState.htmlAudio.src = info.url;
-                    musicState.htmlAudio.loop = true;
-                    musicState.htmlAudio.volume = 0.45;
-                    musicState.htmlAudio.play().catch(() => startSynthLoop(info.preset));
-                    return;
-                } catch (e) {}
+                const startSec = parseStartSeconds(cand.songStart, info.url);
+                playDirectAudioUrl(info.url, startSec, info.preset);
+                return;
             }
             startSynthLoop(info.preset);
+        }
+
+        function playDirectAudioUrl(url, startSec, fallbackPreset) {
+            try {
+                if (!musicState.htmlAudio) musicState.htmlAudio = new Audio();
+                const audio = musicState.htmlAudio;
+                audio.pause();
+                audio.src = url;
+                audio.loop = true;
+                audio.volume = 0.55;
+                audio.onloadedmetadata = () => {
+                    if (startSec > 0 && audio.duration && startSec < audio.duration) {
+                        audio.currentTime = startSec;
+                    }
+                };
+                audio.play().catch(() => {
+                    if (fallbackPreset) startSynthLoop(fallbackPreset);
+                });
+            } catch (e) {
+                if (fallbackPreset) startSynthLoop(fallbackPreset);
+            }
         }
 
         // Auto-start opening music (or candidate music if already in voting) on first user gesture
@@ -1412,19 +1428,24 @@
 
             musicState.isPlaying = true;
             musicState.mode = 'opening';
-            const ytId = extractYouTubeId(state.settings.openingSongUrl || '');
+            const openingUrl = (state.settings.openingSongUrl || '').trim();
+            const ytId = extractYouTubeId(openingUrl);
+            const startSec = parseStartSeconds(state.settings.openingSongStart, openingUrl);
             if (ytId) {
-                const startSec = parseStartSeconds(state.settings.openingSongStart, state.settings.openingSongUrl);
                 loadAndPlayYouTube(ytId, startSec);
                 return;
             }
-            // Warm Gala Opening fallback synth
-            startSynthLoop({
+            const fallbackOpening = {
                 title: "Gala Opening 2026",
                 tempo: 96,
                 wave: 'triangle',
                 notes: [392.00, 493.88, 587.33, 739.99, 783.99, 739.99, 587.33, 493.88]
-            });
+            };
+            if (openingUrl) {
+                playDirectAudioUrl(openingUrl, startSec, fallbackOpening);
+                return;
+            }
+            startSynthLoop(fallbackOpening);
         }
 
         function initSectionMusicObserver() {
@@ -2979,8 +3000,16 @@
             lastScrollY = currentY <= 0 ? 0 : currentY;
         }, { passive: true });
 
-        // Boot App
-        window.addEventListener('DOMContentLoaded', initApp);
+        // Prevent mobile browser from restoring/jumping scroll on load
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!window.location.hash) {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+            initApp();
+        });
     </script>
 </body>
 </html>
