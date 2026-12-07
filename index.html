@@ -272,11 +272,15 @@
             </p>
 
             <!-- Primary CTA -->
-            <div class="mt-7 flex justify-center">
+            <div class="mt-7 flex flex-col items-center gap-2.5">
                 <a href="#voting-section" class="px-6 py-3 rounded-xl bg-[#E5C158] hover:bg-[#edd077] text-zinc-950 font-bold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-lg shadow-[#E5C158]/10">
                     <span>Pilih Sekarang</span>
                     <i class="fa-solid fa-arrow-down text-xs"></i>
                 </a>
+                <button type="button" id="audio-unlock-hint" onclick="unlockAndAutoPlayMusic()" class="text-[11px] text-[#E5C158]/80 hover:text-[#E5C158] flex items-center gap-1.5 transition-opacity">
+                    <i class="fa-solid fa-volume-high animate-pulse"></i>
+                    <span>Ketuk untuk putar musik gala</span>
+                </button>
             </div>
 
             <!-- Live Countdown Pergantian Tahun & Penutupan Voting -->
@@ -1396,14 +1400,29 @@
                 audio.src = url;
                 audio.loop = true;
                 audio.volume = 0.55;
+                audio.onerror = () => {
+                    if (fallbackPreset && musicState.isPlaying) startSynthLoop(fallbackPreset);
+                };
                 audio.onloadedmetadata = () => {
                     if (startSec > 0 && audio.duration && startSec < audio.duration) {
                         audio.currentTime = startSec;
                     }
                 };
-                audio.play().catch(() => {
-                    if (fallbackPreset) startSynthLoop(fallbackPreset);
-                });
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(() => {
+                        hasAutoUnlockedMusic = true;
+                        document.getElementById('audio-unlock-hint')?.classList.add('hidden');
+                    }).catch((err) => {
+                        if (err && err.name === 'NotAllowedError') {
+                            // Browser blocked autoplay before user tap -> keep waiting for first tap
+                            hasAutoUnlockedMusic = false;
+                            musicState.isPlaying = false;
+                        } else if (fallbackPreset) {
+                            startSynthLoop(fallbackPreset);
+                        }
+                    });
+                }
             } catch (e) {
                 if (fallbackPreset) startSynthLoop(fallbackPreset);
             }
@@ -1470,9 +1489,10 @@
             observer.observe(votingSec);
         }
 
-        function unlockAndAutoPlayMusic() {
+        window.unlockAndAutoPlayMusic = function() {
             if (hasAutoUnlockedMusic || !soundEnabled) return;
             hasAutoUnlockedMusic = true;
+            document.getElementById('audio-unlock-hint')?.classList.add('hidden');
             if (isVotingSectionActive && hasStartedVotingDeck) {
                 musicState.mode = 'candidate';
                 const list = getOrderedCandidates();
@@ -1481,9 +1501,9 @@
             } else {
                 playOpeningTheme();
             }
-        }
+        };
         ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
-            window.addEventListener(evt, unlockAndAutoPlayMusic, { once: true, passive: true });
+            window.addEventListener(evt, () => window.unlockAndAutoPlayMusic(), { passive: true });
         });
         window.addEventListener('DOMContentLoaded', initSectionMusicObserver);
 
@@ -1853,10 +1873,14 @@
             const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
             onSnapshot(settingsRef, (docSnap) => {
                 if (docSnap.exists()) {
+                    const prevOpening = state.settings.openingSongUrl || '';
                     state.settings = { ...state.settings, ...docSnap.data() };
                     startCountdownTimer();
                     renderVisibilityAndTL();
                     syncAdminFormsWithState();
+                    if (!hasStartedVotingDeck && soundEnabled && state.settings.openingSongUrl && state.settings.openingSongUrl !== prevOpening) {
+                        playOpeningTheme();
+                    }
                 }
             }, (err) => console.error("Settings snapshot error:", err));
 
