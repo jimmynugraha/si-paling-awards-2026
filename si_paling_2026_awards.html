@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Si Paling 2026 Awards - TIM C Appreciation & Year-End Voting</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Outfit (Modern Display) & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- SheetJS for Excel (.xlsx) Export in Admin Panel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        serif: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#09090B',
+                        darkcard: '#111114',
+                        gold: '#E5C158',
+                        silver: '#D4D4D8',
+                        bronze: '#C87D4B'
+                    },
+                    animation: {
+                        'float': 'float 4.5s ease-in-out infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2.8s linear infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090B;
+            color: #F4F1EA;
+            overflow-x: hidden;
+        }
+
+        /* Restrained Gala Stage Spotlight */
+        .gala-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse 75% 45% at 50% -8%, rgba(229, 193, 88, 0.11), transparent 65%),
+                radial-gradient(circle at 50% 100%, rgba(229, 193, 88, 0.04), transparent 55%),
+                #09090B;
+        }
+
+        /* Authentic Cirebon Megamendung Gold Pattern */
+        .megamendung-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.10;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='180' viewBox='0 0 280 180'%3E%3Cdefs%3E%3Cg id='mega'%3E%3Cpath d='M-68 0 C-52 -12 -36 -8 -22 -18 C-10 -26 2 -22 6 -12 C12 -24 30 -24 40 -14 C50 -4 58 -12 72 0 C58 12 46 6 34 16 C22 24 8 20 2 10 C-6 22 -24 24 -36 14 C-48 4 -56 12 -68 0 Z' fill='%23E5C158' fill-opacity='0.14' stroke='%23E5C158' stroke-width='1.5'/%3E%3Cpath d='M-50 0 C-38 -8 -26 -5 -16 -12 C-6 -18 3 -14 5 -7 C11 -16 24 -16 32 -9 C40 -2 46 -7 54 0 C44 8 35 4 26 11 C17 17 7 14 2 6 C-5 15 -18 16 -28 9 C-37 2 -43 7 -50 0 Z' fill='none' stroke='%23E5C158' stroke-width='1.1' stroke-dasharray='1.5 3.5'/%3E%3Cpath d='M-28 0 C-18 -5 -10 -4 -2 -8 C4 -10 10 -6 14 -3 C20 -8 28 -4 34 0 C26 5 18 3 12 7 C5 10 -2 7 -8 3 C-15 8 -22 4 -28 0 Z' fill='%23E5C158' fill-opacity='0.22' stroke='%23E5C158' stroke-width='1'/%3E%3Cpath d='M6 -12 C10 -18 18 -17 20 -11 C22 -6 16 -2 12 -5' fill='none' stroke='%23E5C158' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M2 10 C-2 16 -10 15 -12 9 C-14 4 -8 0 -4 3' fill='none' stroke='%23E5C158' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23mega' transform='translate(140 90) scale(1.15)'/%3E%3Cuse href='%23mega' transform='translate(0 0) scale(0.75)'/%3E%3Cuse href='%23mega' transform='translate(280 0) scale(0.75)'/%3E%3Cuse href='%23mega' transform='translate(0 180) scale(0.75)'/%3E%3Cuse href='%23mega' transform='translate(280 180) scale(0.75)'/%3E%3C/svg%3E");
+            background-size: 280px 180px;
+            mask-image: radial-gradient(ellipse 88% 70% at 50% 24%, black 25%, transparent 84%);
+            -webkit-mask-image: radial-gradient(ellipse 88% 70% at 50% 24%, black 25%, transparent 84%);
+        }
+
+        /* Equalizer Bar Animation for Candidate Song */
+        @keyframes eqBar {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            animation: eqBar 0.7s ease-in-out infinite;
+        }
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            transform: scaleY(0.35);
+        }
+
+        .glass-panel {
+            background: rgba(17, 17, 20, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Subtle Tactile Card Elevation */
+        .tilt-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+        }
+        .tilt-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .gold-shimmer-text {
+            background: linear-gradient(90deg, #F4F1EA 0%, #E5C158 45%, #F7E4A3 60%, #E5C158 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 36px -8px rgba(229, 193, 88, 0.24), inset 0 1px 0 rgba(247, 228, 163, 0.22);
+        }
+        .silver-glow {
+            box-shadow: 0 0 24px -8px rgba(212, 212, 216, 0.14), inset 0 1px 0 rgba(244, 244, 245, 0.18);
+        }
+        .bronze-glow {
+            box-shadow: 0 0 24px -8px rgba(200, 125, 75, 0.16), inset 0 1px 0 rgba(224, 159, 114, 0.18);
+        }
+
+        /* Scroll Reveal */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Emoji Reaction */
+        @keyframes floatUpFade {
+            0% { transform: translateY(0) scale(0.7) rotate(-8deg); opacity: 0; }
+            15% { opacity: 1; transform: translateY(-18px) scale(1.15) rotate(8deg); }
+            100% { transform: translateY(-130px) scale(0.95) rotate(-10deg); opacity: 0; }
+        }
+        .floating-reaction {
+            position: fixed;
+            pointer-events: none;
+            z-index: 80;
+            font-size: 1.75rem;
+            animation: floatUpFade 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            user-select: none;
+        }
+
+        /* Shake Animation for Mystery Box */
+        @keyframes mysteryShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-6px) rotate(-4deg); }
+            40% { transform: translateX(6px) rotate(4deg); }
+            60% { transform: translateX(-4px) rotate(-2deg); }
+            80% { transform: translateX(4px) rotate(2deg); }
+        }
+        .animate-shake {
+            animation: mysteryShake 0.45s ease-in-out;
+        }
+
+        /* Hide scrollbar for horizontal pill bar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #060913; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- Ambient Background -->
+    <div class="gala-bg"></div>
+    <div class="megamendung-bg"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-20 sm:bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Navigation / Header -->
+    <header id="main-header" class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-white/[0.07] transition-transform duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-[#E5C158]/10 border border-[#E5C158]/30 flex items-center justify-center text-[#E5C158] text-base shrink-0 group-hover:bg-[#E5C158]/15 transition-colors">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h1 class="font-display font-bold text-base sm:text-xl tracking-tight text-[#F4F1EA] truncate">
+                    Si Paling <span class="text-[#E5C158]">2026</span> Awards
+                </h1>
+            </a>
+
+            <!-- Desktop Section Nav -->
+            <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-zinc-400">
+                <a href="#voting-section" class="hover:text-[#E5C158] transition-colors">E-Voting</a>
+                <a href="#podium-section" class="hover:text-[#E5C158] transition-colors">Klasemen Podium</a>
+                <a href="#tl-awards-section" class="hover:text-[#E5C158] transition-colors">Pilihan Team Leader</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+                <!-- Sound FX Toggle -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" title="Suara Efek Interaktif" aria-label="Suara Efek Interaktif"
+                    class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[#E5C158] flex items-center justify-center transition-colors text-sm">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <!-- Admin Panel (Icon Only) -->
+                <button onclick="openAdminModal()" title="Panel Team Leader" aria-label="Panel Team Leader"
+                    class="w-9 h-9 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[#E5C158] border border-white/10 hover:border-[#E5C158]/40 flex items-center justify-center transition-colors text-sm">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Floating Quick Dock -->
+    <div class="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 glass-panel border border-slate-700/80 rounded-2xl px-2 py-1.5 flex items-center gap-1 shadow-2xl">
+        <a href="#voting-section" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:text-blue-300 hover:bg-slate-800/80 flex items-center gap-1.5">
+            <i class="fa-solid fa-check-to-slot text-blue-400"></i> Vote
+        </a>
+        <a href="#podium-section" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:text-amber-300 hover:bg-slate-800/80 flex items-center gap-1.5">
+            <i class="fa-solid fa-crown text-amber-400"></i> Podium
+        </a>
+        <a href="#tl-awards-section" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:text-emerald-300 hover:bg-slate-800/80 flex items-center gap-1.5">
+            <i class="fa-solid fa-award text-emerald-400"></i> Awards
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 pb-24 lg:pb-12">
+
+        <!-- HERO STATS & COUNTDOWN BANNER -->
+        <section class="relative text-center max-w-3xl mx-auto pt-4 reveal-on-scroll is-visible">
+            <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#E5C158] mb-3">
+                Gala Apresiasi Akhir Tahun • Tim C
+            </p>
+
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#F4F1EA] leading-[1.15]">
+                Siapa Teknisi <span class="gold-shimmer-text italic inline-block pr-2">Terfavorite 2026</span> Pilihanmu?
+            </h2>
+            <p class="text-zinc-400 text-sm sm:text-base mt-3 max-w-xl mx-auto leading-relaxed">
+                Berikan suara terbaikmu untuk mengapresiasi dedikasi, kekompakan, dan performa rekan teknisi Tim C sepanjang 2026.
+            </p>
+
+            <!-- Primary CTA -->
+            <div class="mt-7 flex justify-center">
+                <a href="#voting-section" class="px-6 py-3 rounded-xl bg-[#E5C158] hover:bg-[#edd077] text-zinc-950 font-bold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-lg shadow-[#E5C158]/10">
+                    <span>Pilih Sekarang</span>
+                    <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Live Countdown Pergantian Tahun & Penutupan Voting -->
+            <div class="mt-7 max-w-lg mx-auto rounded-2xl glass-panel border border-white/[0.08] p-4 sm:p-5">
+                <div class="flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-400 mb-3">
+                    <i class="fa-regular fa-clock text-[#E5C158]"></i>
+                    <span id="countdown-label">Menuju Penutupan Voting • 1 Januari 2027, 00:00 WIB</span>
+                </div>
+                <div id="countdown-boxes" class="grid grid-cols-4 gap-2 sm:gap-3">
+                    <div class="bg-zinc-950/80 border border-white/[0.06] rounded-xl py-2.5 px-2">
+                        <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-[#F4F1EA] tabular-nums">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold mt-0.5">Hari</div>
+                    </div>
+                    <div class="bg-zinc-950/80 border border-white/[0.06] rounded-xl py-2.5 px-2">
+                        <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-[#F4F1EA] tabular-nums">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold mt-0.5">Jam</div>
+                    </div>
+                    <div class="bg-zinc-950/80 border border-white/[0.06] rounded-xl py-2.5 px-2">
+                        <div id="cd-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-[#F4F1EA] tabular-nums">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold mt-0.5">Menit</div>
+                    </div>
+                    <div class="bg-zinc-950/80 border border-[#E5C158]/30 rounded-xl py-2.5 px-2">
+                        <div id="cd-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-[#E5C158] tabular-nums">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-[#E5C158]/80 font-semibold mt-0.5">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: VOTING TEKNISI TERFAVORITE 2026 (BUMBLE SWIPE DECK) -->
+        <section id="voting-section" class="max-w-xl mx-auto w-full space-y-5 reveal-on-scroll">
+            <div class="text-center">
+                <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C158] mb-1.5">
+                    E-Voting System
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#F4F1EA]">
+                    Voting Teknisi Terfavorite 2026
+                </h2>
+            </div>
+
+            <!-- Voter Status Banner (Hidden from UI, active in background) -->
+            <div id="voter-status-banner" class="hidden">
+                <div id="voter-icon-box"></div>
+                <h4 id="voter-status-title"></h4>
+                <p id="voter-status-desc"></p>
+                <strong id="display-user-ip"></strong>
+                <strong id="display-device-id"></strong>
+            </div>
+
+            <!-- Candidate Theme Song Now Playing Bar (Hidden from UI, active in background) -->
+            <div id="candidate-music-bar" class="hidden">
+                <img id="music-cand-photo" src="" alt="">
+                <div id="music-eq"></div>
+                <p id="music-track-title"></p>
+                <p id="music-track-artist"></p>
+                <i id="music-play-icon"></i>
+                <span id="music-play-label"></span>
+            </div>
+
+            <!-- Hidden YouTube Audio Player (200x200 offscreen so YouTube allows playback) -->
+            <div class="fixed -bottom-[240px] right-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none overflow-hidden -z-10">
+                <div id="yt-music-player"></div>
+            </div>
+
+            <!-- Bumble-Style Swipeable Card Deck -->
+            <div class="relative flex flex-col items-center">
+                <div id="candidates-grid" class="relative w-full max-w-[340px] sm:max-w-[370px] h-[440px] sm:h-[470px] select-none touch-pan-y">
+                    <!-- Stacked Candidate Cards Injected Here -->
+                </div>
+
+                <!-- Bumble Action Buttons (Skip / Detail / Vote) -->
+                <div class="flex items-center justify-center gap-5 mt-5">
+                    <button type="button" onclick="swipeDeck('left')" title="Lewati / Berikutnya"
+                        class="w-14 h-14 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 hover:border-rose-400/50 text-zinc-300 hover:text-rose-400 flex items-center justify-center text-xl shadow-lg transition-all active:scale-90">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <button type="button" onclick="openCurrentCandidateDetail()" title="Lihat Detail"
+                        class="w-11 h-11 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 hover:border-[#E5C158]/50 text-zinc-400 hover:text-[#E5C158] flex items-center justify-center text-sm shadow-md transition-all active:scale-90">
+                        <i class="fa-solid fa-info"></i>
+                    </button>
+
+                    <button type="button" id="bumble-vote-btn" onclick="swipeDeck('right')" title="Vote Teknisi Ini"
+                        class="w-14 h-14 rounded-full bg-[#E5C158] hover:bg-[#edd077] text-zinc-950 flex items-center justify-center text-xl shadow-lg shadow-[#E5C158]/25 transition-all active:scale-90">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+
+                <!-- Deck Hint & Pagination Dots -->
+                <p class="text-[11px] text-zinc-500 mt-3">
+                    Geser <span class="text-rose-400 font-semibold">Kiri</span> untuk lewati • Geser <span class="text-[#E5C158] font-semibold">Kanan</span> untuk Vote
+                </p>
+                <div id="carousel-dots" class="flex items-center justify-center gap-1.5 mt-2.5">
+                    <!-- Dots Injected Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PODIUM TOP 3 TEKNISI TERFAVORITE 2026 -->
+        <section id="podium-section" class="relative max-w-3xl mx-auto w-full reveal-on-scroll">
+            <div class="text-center mb-6">
+                <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C158] mb-1.5">
+                    Klasemen Sementara
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#F4F1EA] tracking-tight">
+                    Podium Top 3 Teknisi Terfavorite
+                </h2>
+            </div>
+
+            <!-- Podium Container -->
+            <div class="relative rounded-3xl glass-panel px-4 py-6 sm:px-8 sm:py-8 overflow-hidden border border-white/[0.08]">
+                <!-- Decorative Spotlight Glows -->
+                <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[260px] bg-amber-500/15 blur-[90px] rounded-full"></div>
+
+                <!-- H-3 Mystery Overlay (Hidden by default, shown when hidePodiumH3 == true) -->
+                <div id="podium-mystery-overlay" onclick="shakeMysteryBox(this)" class="hidden cursor-pointer absolute inset-0 z-20 backdrop-blur-2xl bg-slate-950/90 flex flex-col items-center justify-center p-6 text-center transition-all duration-500">
+                    <div class="mystery-icon w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500/20 to-purple-600/20 border border-amber-500/30 flex items-center justify-center mb-5 animate-float shadow-xl shadow-amber-500/10">
+                        <i class="fa-solid fa-user-secret text-4xl text-amber-400"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-lock mr-1.5"></i> Mode Rahasia H-3 Aktif
+                    </span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white max-w-xl leading-snug">
+                        Klasemen Sementara Disembunyikan Menjelang H-3 Event
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-lg mt-3 leading-relaxed">
+                        Nantikan pengumuman pemenang resmi pada puncak acara <span class="text-amber-400 font-semibold">Si Paling 2026 Awards</span>! Voting tetap dibuka hingga batas waktu berakhir.
+                    </p>
+                    <span class="mt-4 text-[11px] text-slate-500 italic"><i class="fa-solid fa-hand-pointer mr-1"></i> Klik untuk efek kejutan</span>
+                </div>
+
+                <!-- 3-Tier Podium Display (3 Columns Side-by-Side on Mobile & Desktop) -->
+                <div id="podium-grid" class="relative z-10 grid grid-cols-3 gap-2 sm:gap-5 items-end pt-4 sm:pt-6 pb-2 max-w-4xl mx-auto">
+                    <div id="podium-rank-2" class="order-1 flex flex-col items-center min-w-0"></div>
+                    <div id="podium-rank-1" class="order-2 flex flex-col items-center min-w-0"></div>
+                    <div id="podium-rank-3" class="order-3 flex flex-col items-center min-w-0"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PENGHARGAAN PILIHAN TEAM LEADER -->
+        <section id="tl-awards-section" class="space-y-6 pb-8 reveal-on-scroll">
+            <div class="text-center max-w-2xl mx-auto">
+                <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E5C158] mb-1.5">
+                    Penilaian & Evaluasi Khusus
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#F4F1EA]">
+                    Penghargaan Pilihan Team Leader
+                </h2>
+                <p class="text-zinc-400 text-sm mt-1">
+                    Apresiasi tertinggi berdasarkan KPI, kedisiplinan, performa lapangan, dan kekompakan tim sepanjang tahun 2026.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Card 1: Teknisi Tergacor 2026 -->
+                <div id="card-tergacor" class="tilt-card relative rounded-3xl glass-panel p-6 sm:p-8 border border-amber-500/30 overflow-hidden group">
+                    <!-- Mystery Overlay for TL Awards -->
+                    <div id="overlay-tl-1" onclick="shakeMysteryBox(this)" class="hidden cursor-pointer absolute inset-0 z-20 backdrop-blur-xl bg-slate-950/90 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="mystery-icon w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-gift text-3xl text-amber-400 animate-bounce"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Diumumkan Saat Acara</span>
+                        <h3 class="font-display text-xl font-bold text-white">Teknisi Tergacor 2026</h3>
+                        <p class="text-xs text-slate-400 mt-2 max-w-xs">Identitas pemenang dirahasiakan oleh Team Leader menjelang hari H event.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                            <i class="fa-solid fa-bolt text-amber-400"></i> TEKNISI TERGACOR 2026
+                        </span>
+                        <button type="button" onclick="sendCheer(event, '⚡')" class="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-300 text-xs font-semibold transition-all active:scale-90 flex items-center gap-1.5">
+                            <span>⚡</span> Apresiasi
+                        </button>
+                    </div>
+
+                    <div id="content-tergacor" class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Card 2: Hub Terbaik 2026 -->
+                <div id="card-hub-terbaik" class="tilt-card relative rounded-3xl glass-panel p-6 sm:p-8 border border-emerald-500/30 overflow-hidden group">
+                    <!-- Mystery Overlay for TL Awards -->
+                    <div id="overlay-tl-2" onclick="shakeMysteryBox(this)" class="hidden cursor-pointer absolute inset-0 z-20 backdrop-blur-xl bg-slate-950/90 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="mystery-icon w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-building-shield text-3xl text-emerald-400 animate-bounce"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Diumumkan Saat Acara</span>
+                        <h3 class="font-display text-xl font-bold text-white">Hub Terbaik 2026</h3>
+                        <p class="text-xs text-slate-400 mt-2 max-w-xs">Identitas Hub pemenang dirahasiakan oleh Team Leader menjelang hari H event.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                            <i class="fa-solid fa-medal text-emerald-400"></i> HUB TERBAIK 2026
+                        </span>
+                        <button type="button" onclick="sendCheer(event, '👏')" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-semibold transition-all active:scale-90 flex items-center gap-1.5">
+                            <span>👏</span> Tepuk Tangan
+                        </button>
+                    </div>
+
+                    <div id="content-hub-terbaik" class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/70 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>&copy; 2026 Si Paling 2026 Awards — TIM C Appreciation & Year-End Voting.</p>
+            <p class="flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-check text-emerald-500"></i> Sistem Voting Terverifikasi Anti-Duplikat
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: CANDIDATE SPOTLIGHT / VOTE CONFIRMATION                        -->
+    <!-- ===================================================================== -->
+    <div id="candidate-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('candidate-detail-modal')">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl transform transition-all">
+            <div class="relative h-56 bg-slate-950">
+                <img id="detail-cand-photo" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent"></div>
+                <button onclick="closeModal('candidate-detail-modal')" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-950/75 hover:bg-slate-900 text-white flex items-center justify-center border border-slate-700/70 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div id="detail-cand-rank-badge" class="hidden absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs shadow-lg">
+                    #1
+                </div>
+            </div>
+            <div class="p-6 -mt-8 relative space-y-4">
+                <div>
+                    <span id="detail-cand-hub" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-2">
+                        <i class="fa-solid fa-location-dot"></i> Hub
+                    </span>
+                    <h3 id="detail-cand-name" class="font-display font-extrabold text-2xl text-white">Nama Teknisi</h3>
+                    <p class="text-xs text-slate-400 mt-1">Kandidat Teknisi Terfavorite 2026 • Tim C</p>
+                </div>
+
+                <div id="detail-cand-stats-box" class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Perolehan Suara</span>
+                        <span id="detail-cand-votes" class="font-display font-bold text-amber-400">0 Suara (0%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                        <div id="detail-cand-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="detail-cand-actions" class="flex items-center gap-3 pt-1">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: PIN LOGIN TEAM LEADER                                        -->
+    <!-- ===================================================================== -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('pin-modal')">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Akses Team Leader</h3>
+                </div>
+                <button onclick="closeModal('pin-modal')" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <p class="text-xs text-slate-400 mb-5 leading-relaxed">
+                Masukkan PIN otorisasi khusus Team Leader untuk mengelola kandidat, jadwal penutupan voting, pemenang penghargaan, dan mode rahasia H-3.
+            </p>
+
+            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="admin-pin-input" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="••••" required
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-xl tracking-[0.4em] text-white focus:outline-none focus:border-amber-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition-all">
+                    Buka Panel Kontrol
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: PANEL ADMIN TEAM LEADER (FULL DASHBOARD)                     -->
+    <!-- ===================================================================== -->
+    <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Panel Kontrol Team Leader</h3>
+                        <p class="text-xs text-slate-400">Si Paling 2026 Awards • Manajemen Kandidat, Foto & Pemenang</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('admin-panel-modal')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-xmark"></i> Tutup
+                </button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex border-b border-slate-800 bg-slate-950/40 px-4 sm:px-6 overflow-x-auto shrink-0">
+                <button id="btn-tab-visibility" onclick="switchAdminTab('tab-visibility')" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-500 text-amber-400 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-eye-slash mr-1.5"></i> Mode H-3 & Jadwal
+                </button>
+                <button id="btn-tab-candidates" onclick="switchAdminTab('tab-candidates')" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-users-gear mr-1.5"></i> Kandidat & Foto
+                </button>
+                <button id="btn-tab-tl-winners" onclick="switchAdminTab('tab-tl-winners')" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-trophy mr-1.5"></i> Tergacor & Hub Terbaik
+                </button>
+                <button id="btn-tab-logs" onclick="switchAdminTab('tab-logs')" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-list-check mr-1.5"></i> Log IP & Reset
+                </button>
+            </div>
+
+            <!-- Tab Content Body -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                <!-- TAB 1: MODE RAHASIA H-3 & JADWAL VOTING -->
+                <div id="tab-visibility" class="admin-tab-content space-y-5">
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase">Fitur H-3</span>
+                                <h4 class="font-bold text-white text-base">Sembunyikan Podium Top 3 (Teknisi Terfavorite)</h4>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1 max-w-xl">
+                                Jika diaktifkan, papan klasemen Podium Top 3 di halaman awal akan ditutup efek misteri agar hasil akhir tetap kejutan menjelang acara. Peserta tetap bisa melakukan voting.
+                            </p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="toggle-hide-podium" onchange="saveVisibilitySettings()" class="sr-only peer">
+                            <div class="w-14 h-7 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-amber-500"></div>
+                        </label>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase">Fitur H-3</span>
+                                <h4 class="font-bold text-white text-base">Sembunyikan Pemenang Tergacor & Hub Terbaik</h4>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1 max-w-xl">
+                                Jika diaktifkan, kartu pemenang 'Teknisi Tergacor 2026' dan 'Hub Terbaik 2026' akan disegel hingga hari pengumuman tiba.
+                            </p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="toggle-hide-tl" onchange="saveVisibilitySettings()" class="sr-only peer">
+                            <div class="w-14 h-7 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+
+                    <!-- Pengaturan Tanggal & Jam Tutup Voting -->
+                    <div class="bg-slate-950/60 border border-amber-500/25 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[10px] font-bold uppercase">Timer Penutupan</span>
+                            <h4 class="font-bold text-white text-base">Jadwal Penutupan Voting (WIB)</h4>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            Default diatur pada pergantian tahun <strong class="text-slate-200">1 Januari 2027 pukul 00:00 WIB</strong>. Saat waktu habis, seluruh tombol vote akan terkunci otomatis.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                            <input type="datetime-local" id="voting-deadline-input"
+                                class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <button type="button" onclick="saveVotingDeadline()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+                                <i class="fa-solid fa-clock mr-1.5"></i> Simpan Jadwal Tutup
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Lagu Pembuka Halaman Awal -->
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold uppercase">Musik Awal</span>
+                            <h4 class="font-bold text-white text-base">Lagu Pembuka Halaman Awal (YouTube)</h4>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            Diputar saat pengunjung membuka halaman awal, lalu otomatis berhenti dan berganti ke lagu tema masing-masing teknisi saat masuk ke bagian Voting.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1 items-center">
+                            <input type="text" id="opening-song-url" placeholder="Link YouTube: https://youtube.com/watch?v=..."
+                                class="sm:col-span-6 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <input type="text" id="opening-song-start" placeholder="Mulai (misal 0:45)"
+                                title="Waktu mulai lagu (contoh: 0:45 atau 45)"
+                                class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <button type="button" onclick="saveOpeningSong()" class="sm:col-span-3 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+                                <i class="fa-brands fa-youtube mr-1"></i> Simpan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: MANAJEMEN KANDIDAT TERFAVORITE -->
+                <div id="tab-candidates" class="admin-tab-content hidden space-y-6">
+                    <!-- Form Tambah / Edit Kandidat -->
+                    <form id="candidate-form" onsubmit="handleSaveCandidate(event)" class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 id="candidate-form-title" class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-amber-400"></i> Tambah Kandidat Baru
+                            </h4>
+                            <button type="button" id="cancel-edit-btn" onclick="resetCandidateForm()" class="hidden text-xs text-rose-400 hover:underline">
+                                Batal Edit
+                            </button>
+                        </div>
+
+                        <input type="hidden" id="edit-candidate-id">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Nama Lengkap Teknisi *</label>
+                                <input type="text" id="cand-name" required placeholder="Contoh: Ahmad Fauzi"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Asal Hub / Area *</label>
+                                <select id="cand-hub" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                                    <option value="Cirebon">Cirebon</option>
+                                    <option value="Bekasi">Bekasi</option>
+                                    <option value="Karawang">Karawang</option>
+                                    <option value="Kuningan">Kuningan</option>
+                                    <option value="Indramayu">Indramayu</option>
+                                    <option value="Majalengka">Majalengka</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Upload Foto dari Galeri (Otomatis Kompres)</label>
+                                <input type="file" id="cand-photo-file" accept="image/*" onchange="handleImageUpload(this, 'cand-photo-url', 'cand-preview')"
+                                    class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-500/15 file:text-amber-400 hover:file:bg-amber-500/25 cursor-pointer bg-slate-900 rounded-xl border border-slate-700 p-1">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Atau URL Gambar (Opsional)</label>
+                                <input type="text" id="cand-photo-url" oninput="document.getElementById('cand-preview').src = this.value || getDefaultAvatar(document.getElementById('cand-name').value)" placeholder="https://..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Judul Lagu Tema (Opsional)</label>
+                                <input type="text" id="cand-song-title" placeholder="Contoh: Juara Di Hati"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div class="sm:col-span-5">
+                                <label class="block text-xs font-medium text-slate-400 mb-1">
+                                    <i class="fa-brands fa-youtube text-rose-500 mr-1"></i> Link YouTube Lagu (Opsional)
+                                </label>
+                                <input type="text" id="cand-song-url" placeholder="https://youtube.com/watch?v=..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-medium text-slate-400 mb-1">Mulai dari (mm:ss)</label>
+                                <input type="text" id="cand-song-start" placeholder="0:45 atau 45"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex items-center gap-3">
+                                <img id="cand-preview" src="https://ui-avatars.com/api/?name=Teknisi&background=1e293b&color=fbbf24" alt="Preview" class="w-12 h-12 rounded-xl object-cover border border-slate-700">
+                                <span class="text-xs text-slate-400">Pratinjau foto profil kandidat</span>
+                            </div>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-amber-500/20">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Kandidat
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Daftar Kandidat Saat Ini -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-white text-sm">Daftar Kandidat Terdaftar (<span id="admin-cand-count">0</span>)</h4>
+                        <div id="admin-candidates-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- List Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PENGATURAN TEKNISI TERGACOR & HUB TERBAIK -->
+                <div id="tab-tl-winners" class="admin-tab-content hidden space-y-6">
+                    <form onsubmit="handleSaveTLWinners(event)" class="space-y-6">
+                        <!-- Form Teknisi Tergacor -->
+                        <div class="bg-slate-950/60 border border-amber-500/25 rounded-2xl p-5 space-y-4">
+                            <h4 class="font-bold text-amber-400 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-bolt"></i> Pemenang: Teknisi Tergacor 2026
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Nama Teknisi Tergacor *</label>
+                                    <input type="text" id="tl-tergacor-name" required
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Asal Hub *</label>
+                                    <select id="tl-tergacor-hub"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                        <option value="Cirebon">Cirebon</option>
+                                        <option value="Bekasi">Bekasi</option>
+                                        <option value="Karawang">Karawang</option>
+                                        <option value="Kuningan">Kuningan</option>
+                                        <option value="Indramayu">Indramayu</option>
+                                        <option value="Majalengka">Majalengka</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Upload Foto Teknisi</label>
+                                    <input type="file" accept="image/*" onchange="handleImageUpload(this, 'tl-tergacor-photo', 'preview-tergacor')"
+                                        class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-amber-500/15 file:text-amber-400 bg-slate-900 rounded-xl border border-slate-700 p-1">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Atau URL Foto</label>
+                                    <input type="text" id="tl-tergacor-photo" oninput="document.getElementById('preview-tergacor').src = this.value"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <img id="preview-tergacor" src="" class="w-14 h-14 rounded-xl object-cover border border-slate-700 shrink-0">
+                                <div class="flex-grow">
+                                    <label class="block text-xs text-slate-400 mb-1">Alasan / Pencapaian Utama *</label>
+                                    <textarea id="tl-tergacor-desc" rows="2" required
+                                        class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Hub Terbaik -->
+                        <div class="bg-slate-950/60 border border-emerald-500/25 rounded-2xl p-5 space-y-4">
+                            <h4 class="font-bold text-emerald-400 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-medal"></i> Pemenang: Hub Terbaik 2026
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Pilih Hub Pemenang *</label>
+                                    <select id="tl-hub-name"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                        <option value="Hub Cirebon">Hub Cirebon</option>
+                                        <option value="Hub Bekasi">Hub Bekasi</option>
+                                        <option value="Hub Karawang">Hub Karawang</option>
+                                        <option value="Hub Kuningan">Hub Kuningan</option>
+                                        <option value="Hub Indramayu">Hub Indramayu</option>
+                                        <option value="Hub Majalengka">Hub Majalengka</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Koordinator / Perwakilan Hub</label>
+                                    <input type="text" id="tl-hub-lead" placeholder="Contoh: Tim Operasional Cirebon"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Upload Foto Tim / Hub</label>
+                                    <input type="file" accept="image/*" onchange="handleImageUpload(this, 'tl-hub-photo', 'preview-hub')"
+                                        class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-emerald-500/15 file:text-emerald-400 bg-slate-900 rounded-xl border border-slate-700 p-1">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Atau URL Foto Hub</label>
+                                    <input type="text" id="tl-hub-photo" oninput="document.getElementById('preview-hub').src = this.value"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <img id="preview-hub" src="" class="w-14 h-14 rounded-xl object-cover border border-slate-700 shrink-0">
+                                <div class="flex-grow">
+                                    <label class="block text-xs text-slate-400 mb-1">Alasan / Pencapaian Hub *</label>
+                                    <textarea id="tl-hub-desc" rows="2" required
+                                        class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20">
+                                <i class="fa-solid fa-check-double mr-1.5"></i> Simpan Penghargaan Team Leader
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 4: MONITOR LOG IP, EXPORT EXCEL & RESET VOTING -->
+                <div id="tab-logs" class="admin-tab-content hidden space-y-5">
+                    <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-emerald-400 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-file-excel"></i> Database Excel Hasil Voting
+                            </h4>
+                            <p class="text-xs text-slate-300 mt-1">
+                                Unduh rekap suara kandidat, persentase, log IP/perangkat, dan pemenang pilihan Team Leader dalam format Excel (.xlsx).
+                            </p>
+                        </div>
+                        <button type="button" onclick="exportVotingExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                            <i class="fa-solid fa-download"></i> Download Excel (.xlsx)
+                        </button>
+                    </div>
+
+                    <div class="bg-rose-500/10 border border-rose-500/25 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-rose-400 text-base">Reset Semua Suara & Log IP Voting</h4>
+                            <p class="text-xs text-slate-300 mt-1">
+                                Gunakan fitur ini jika ingin mengosongkan seluruh suara percobaan sebelum voting resmi dimulai.
+                            </p>
+                        </div>
+                        <button type="button" onclick="confirmResetVoting()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shrink-0 shadow-lg shadow-rose-600/20">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Semua Voting
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-white text-sm">Log Perangkat & IP yang Sudah Voting (<span id="vote-logs-count">0</span>)</h4>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-800">
+                            <table class="w-full text-left text-xs text-slate-300">
+                                <thead class="bg-slate-950 text-slate-400 uppercase font-semibold">
+                                    <tr>
+                                        <th class="px-4 py-3">IP Publik</th>
+                                        <th class="px-4 py-3">Device ID</th>
+                                        <th class="px-4 py-3">Kandidat Dipilih</th>
+                                        <th class="px-4 py-3">Waktu</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vote-logs-tbody" class="divide-y divide-slate-800 bg-slate-900/50">
+                                    <!-- Logs injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="custom-confirm-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeModal('custom-confirm-modal')">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 text-amber-400" id="confirm-icon-header">
+                <i class="fa-solid fa-circle-question text-2xl"></i>
+                <h3 id="confirm-title" class="font-display font-bold text-lg text-white">Konfirmasi Tindakan</h3>
+            </div>
+            <p id="confirm-message" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Apakah Anda yakin?</p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeModal('custom-confirm-modal')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+                    Batal
+                </button>
+                <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FIREBASE & APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment Configuration
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'annual-event-tim-c-2026';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        const HUB_LIST = ['Cirebon', 'Bekasi', 'Karawang', 'Kuningan', 'Indramayu', 'Majalengka'];
+
+        // Global App State
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isOfflineFallback = false;
+        let soundEnabled = true;
+
+        // Per-Candidate Theme Song Engine (Web Audio Synth + Optional MP3 URL)
+        const SONG_PRESETS = {
+            anthem:   { title: "Juara Lapangan (Anthem)", tempo: 130, wave: 'triangle', notes: [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 659.25] },
+            groove:   { title: "Gaspol Santai (Groove)", tempo: 112, wave: 'sine',     notes: [261.63, 311.13, 392.00, 466.16, 392.00, 311.13, 293.66, 349.23] },
+            chill:    { title: "Tenang Tapi Pasti (Lo-Fi)", tempo: 86, wave: 'sine',   notes: [349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00] },
+            rock:     { title: "Tergacor 2026 (Riff)", tempo: 142, wave: 'sawtooth',   notes: [329.63, 329.63, 392.00, 440.00, 329.63, 493.88, 440.00, 392.00] },
+            cyber:    { title: "Cepat Tanggap (Electro)", tempo: 126, wave: 'square',  notes: [440.00, 523.25, 659.25, 880.00, 659.25, 523.25, 493.88, 587.33] },
+            acoustic: { title: "Solid Sepanjang Tahun", tempo: 100, wave: 'triangle',  notes: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 440.00] }
+        };
+        const PRESET_KEYS = Object.keys(SONG_PRESETS);
+
+        let musicState = {
+            isPlaying: false,
+            activeCandidateId: null,
+            activeIndex: 0,
+            audioCtx: null,
+            synthTimer: null,
+            htmlAudio: null,
+            step: 0
+        };
+
+        let state = {
+            candidates: [],
+            voteLogs: [],
+            isVotingClosed: false,
+            settings: {
+                hidePodiumH3: false,
+                hideTlAwardsH3: false,
+                votingDeadline: "2027-01-01T00:00",
+                tergacor: {
+                    name: "Rizky Pratama",
+                    hub: "Cirebon",
+                    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80",
+                    desc: "Pencapaian SLA 99.8% sepanjang tahun 2026 dengan penyelesaian tiket tercepat dan zero komplain di area Cirebon."
+                },
+                hubTerbaik: {
+                    name: "Hub Karawang",
+                    lead: "Tim Operasional & Lapangan Karawang",
+                    photo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80",
+                    desc: "Konsistensi performa tim tertinggi, tingkat kehadiran 100%, serta kolaborasi antar teknisi paling solid di Tim C."
+                }
+            },
+            voter: {
+                ip: "Detecting...",
+                deviceId: "",
+                hasVoted: false,
+                votedCandidateId: null,
+                votedCandidateName: null
+            }
+        };
+
+        // Dummy Initial Candidates (Used on first boot if database is empty)
+        const INITIAL_DUMMY_CANDIDATES = [
+            { name: "Budi Santoso", hub: "Cirebon", votes: 42, photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80" },
+            { name: "Andi Saputra", hub: "Bekasi", votes: 38, photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80" },
+            { name: "Dimas Anggara", hub: "Karawang", votes: 35, photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop&q=80" },
+            { name: "Fajar Nugroho", hub: "Kuningan", votes: 24, photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=80" },
+            { name: "Reza Kurniawan", hub: "Indramayu", votes: 19, photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80" },
+            { name: "Galih Permana", hub: "Majalengka", votes: 27, photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80" }
+        ];
+
+        // =====================================================================
+        // 0. INTERACTIVE VISUALS: PARTICLES, 3D TILT, WEB AUDIO & REACTIONS
+        // =====================================================================
+        function initParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+
+            const resize = () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            };
+            resize();
+            window.addEventListener('resize', resize);
+
+            const count = Math.min(45, Math.floor(window.innerWidth / 30));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -Math.random() * 0.35 - 0.1,
+                    alpha: Math.random() * 0.5 + 0.15,
+                    gold: Math.random() > 0.35
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.gold
+                        ? `rgba(251, 191, 36, ${p.alpha})`
+                        : `rgba(148, 163, 184, ${p.alpha * 0.7})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        function initScrollReveal() {
+            const els = document.querySelectorAll('.reveal-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.08 });
+            els.forEach(el => observer.observe(el));
+        }
+
+        function attachTiltEffects() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                if (card.dataset.tiltBound) return;
+                card.dataset.tiltBound = '1';
+
+                card.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 768) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateX = ((y / rect.height) - 0.5) * -7;
+                    const rotateY = ((x / rect.width) - 0.5) * 7;
+
+                    card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                    card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // Synthesized Web Audio FX (No external MP3 needed)
+        function playSoundFX(type) {
+            if (!soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                if (type === 'vote') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6 fanfare
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                        gain.gain.setValueAtTime(0.08, now + i * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.36);
+                    });
+                } else if (type === 'pop') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(620, now);
+                    osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.13);
+                }
+            } catch (e) {}
+        }
+
+        window.toggleSound = function() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const btn = document.getElementById('sound-toggle-btn');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                btn.classList.add('text-amber-400');
+                btn.classList.remove('text-slate-500');
+                playSoundFX('pop');
+                showToast("Efek suara interaktif diaktifkan", "info");
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                btn.classList.remove('text-amber-400');
+                btn.classList.add('text-slate-500');
+                stopCandidateMusic();
+                showToast("Efek suara dimatikan", "info");
+            }
+        };
+
+        function getCandidateSongInfo(cand, idx = 0) {
+            const presetKey = cand.songPreset && SONG_PRESETS[cand.songPreset]
+                ? cand.songPreset
+                : PRESET_KEYS[idx % PRESET_KEYS.length];
+            const preset = SONG_PRESETS[presetKey];
+            return {
+                title: cand.songTitle || preset.title,
+                presetKey,
+                preset,
+                url: cand.songUrl || ''
+            };
+        }
+
+        function updateMusicBarUI(cand, idx) {
+            if (!cand) return;
+            const info = getCandidateSongInfo(cand, idx);
+            const photoEl = document.getElementById('music-cand-photo');
+            const titleEl = document.getElementById('music-track-title');
+            const artistEl = document.getElementById('music-track-artist');
+            const eqEl = document.getElementById('music-eq');
+            const playIcon = document.getElementById('music-play-icon');
+            const playLabel = document.getElementById('music-play-label');
+
+            if (photoEl) {
+                photoEl.src = cand.photo || getDefaultAvatar(cand.name);
+                photoEl.classList.toggle('animate-spin-slow', musicState.isPlaying);
+            }
+            if (titleEl) titleEl.textContent = info.title;
+            if (artistEl) artistEl.textContent = `${cand.name} • Hub ${cand.hub}`;
+            if (eqEl) eqEl.classList.toggle('eq-paused', !musicState.isPlaying);
+            if (playIcon) playIcon.className = musicState.isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+            if (playLabel) playLabel.textContent = musicState.isPlaying ? 'Jeda' : 'Putar';
+        }
+
+        function extractYouTubeId(url) {
+            if (!url) return null;
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            return match ? match[1] : null;
+        }
+
+        function parseStartSeconds(timeInput, url) {
+            const raw = String(timeInput || '').trim();
+            if (raw) {
+                if (/^\d+:\d{1,2}(:\d{1,2})?$/.test(raw)) {
+                    const parts = raw.split(':').map(Number);
+                    if (parts.length === 2) return parts[0] * 60 + parts[1];
+                    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+                }
+                const num = parseInt(raw, 10);
+                if (!isNaN(num) && num >= 0) return num;
+            }
+            // Fallback: check ?t= or &t= in YouTube URL
+            if (url) {
+                const tMatch = url.match(/[?&](?:t|start)=([0-9hms]+)/i);
+                if (tMatch) {
+                    const val = tMatch[1];
+                    if (/^\d+$/.test(val)) return parseInt(val, 10);
+                    let secs = 0;
+                    const h = val.match(/(\d+)h/i);
+                    const m = val.match(/(\d+)m/i);
+                    const s = val.match(/(\d+)s/i);
+                    if (h) secs += parseInt(h[1], 10) * 3600;
+                    if (m) secs += parseInt(m[1], 10) * 60;
+                    if (s) secs += parseInt(s[1], 10);
+                    return secs;
+                }
+            }
+            return 0;
+        }
+
+        let ytPlayer = null;
+        let ytApiReady = false;
+        let pendingYtVideo = null;
+
+        window.onYouTubeIframeAPIReady = function() {
+            ytApiReady = true;
+            if (pendingYtVideo && musicState.isPlaying) {
+                loadAndPlayYouTube(pendingYtVideo.videoId, pendingYtVideo.startSeconds);
+            }
+        };
+
+        (function loadYouTubeIframeAPI() {
+            if (document.getElementById('yt-iframe-api')) return;
+            const tag = document.createElement('script');
+            tag.id = 'yt-iframe-api';
+            tag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(tag);
+        })();
+
+        function loadAndPlayYouTube(videoId, startSeconds = 0) {
+            pendingYtVideo = { videoId, startSeconds };
+            if (!ytApiReady || !window.YT || !window.YT.Player) return false;
+
+            const playerVars = {
+                autoplay: 1,
+                controls: 0,
+                playsinline: 1,
+                enablejsapi: 1,
+                loop: 1,
+                playlist: videoId,
+                start: startSeconds
+            };
+            if (window.location.protocol.startsWith('http')) {
+                playerVars.origin = window.location.origin;
+            }
+
+            if (!ytPlayer) {
+                ytPlayer = new window.YT.Player('yt-music-player', {
+                    height: '200',
+                    width: '200',
+                    videoId: videoId,
+                    playerVars,
+                    events: {
+                        onReady: (e) => {
+                            if (musicState.isPlaying && soundEnabled) {
+                                e.target.unMute();
+                                e.target.setVolume(75);
+                                if (startSeconds > 0 && typeof e.target.seekTo === 'function') {
+                                    e.target.seekTo(startSeconds, true);
+                                }
+                                e.target.playVideo();
+                            }
+                        },
+                        onError: (e) => {
+                            console.warn("YouTube Player Error:", e.data);
+                            if (e.data === 101 || e.data === 150 || e.data === 153) {
+                                showToast("Video YouTube ini dibatasi/butuh server (GitHub Pages). Memutar musik bawaan.", "info");
+                            }
+                            if (musicState.isPlaying && soundEnabled) {
+                                const list = getOrderedCandidates();
+                                const cand = list[musicState.activeIndex] || list[0];
+                                const info = cand ? getCandidateSongInfo(cand, musicState.activeIndex) : { preset: SONG_PRESETS.anthem };
+                                startSynthLoop(info.preset);
+                            }
+                        }
+                    }
+                });
+            } else if (typeof ytPlayer.loadVideoById === 'function') {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(75);
+                ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSeconds });
+                ytPlayer.playVideo();
+            }
+            return true;
+        }
+
+        function stopCandidateMusic() {
+            musicState.isPlaying = false;
+            pendingYtVideo = null;
+            if (musicState.synthTimer) {
+                clearInterval(musicState.synthTimer);
+                musicState.synthTimer = null;
+            }
+            if (musicState.htmlAudio) {
+                musicState.htmlAudio.pause();
+                musicState.htmlAudio.currentTime = 0;
+            }
+            if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                try { ytPlayer.pauseVideo(); } catch (e) {}
+            }
+            const list = getOrderedCandidates();
+            const cand = list[musicState.activeIndex] || list[0];
+            if (cand) updateMusicBarUI(cand, musicState.activeIndex);
+        }
+
+        function playCandidateTheme(cand, idx) {
+            if (!cand || !soundEnabled) return;
+            if (musicState.synthTimer) {
+                clearInterval(musicState.synthTimer);
+                musicState.synthTimer = null;
+            }
+            if (musicState.htmlAudio) {
+                musicState.htmlAudio.pause();
+            }
+            if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                try { ytPlayer.pauseVideo(); } catch (e) {}
+            }
+
+            musicState.isPlaying = true;
+            musicState.activeCandidateId = cand.id;
+            musicState.activeIndex = idx;
+            updateMusicBarUI(cand, idx);
+
+            const info = getCandidateSongInfo(cand, idx);
+            const ytId = extractYouTubeId(info.url);
+            if (ytId) {
+                const startSec = parseStartSeconds(cand.songStart, info.url);
+                loadAndPlayYouTube(ytId, startSec);
+                return;
+            }
+            if (info.url) {
+                try {
+                    if (!musicState.htmlAudio) musicState.htmlAudio = new Audio();
+                    musicState.htmlAudio.src = info.url;
+                    musicState.htmlAudio.loop = true;
+                    musicState.htmlAudio.volume = 0.45;
+                    musicState.htmlAudio.play().catch(() => startSynthLoop(info.preset));
+                    return;
+                } catch (e) {}
+            }
+            startSynthLoop(info.preset);
+        }
+
+        // Auto-start opening music (or candidate music if already in voting) on first user gesture
+        let hasAutoUnlockedMusic = false;
+        let isVotingSectionActive = false;
+
+        function playOpeningTheme() {
+            if (!soundEnabled) return;
+            if (musicState.synthTimer) {
+                clearInterval(musicState.synthTimer);
+                musicState.synthTimer = null;
+            }
+            if (musicState.htmlAudio) {
+                musicState.htmlAudio.pause();
+            }
+            if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                try { ytPlayer.pauseVideo(); } catch (e) {}
+            }
+
+            musicState.isPlaying = true;
+            musicState.mode = 'opening';
+            const ytId = extractYouTubeId(state.settings.openingSongUrl || '');
+            if (ytId) {
+                const startSec = parseStartSeconds(state.settings.openingSongStart, state.settings.openingSongUrl);
+                loadAndPlayYouTube(ytId, startSec);
+                return;
+            }
+            // Warm Gala Opening fallback synth
+            startSynthLoop({
+                title: "Gala Opening 2026",
+                tempo: 96,
+                wave: 'triangle',
+                notes: [392.00, 493.88, 587.33, 739.99, 783.99, 739.99, 587.33, 493.88]
+            });
+        }
+
+        function initSectionMusicObserver() {
+            const votingSec = document.getElementById('voting-section');
+            if (!votingSec) return;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    isVotingSectionActive = entry.isIntersecting;
+                    if (!hasAutoUnlockedMusic || !soundEnabled) return;
+
+                    if (entry.isIntersecting) {
+                        musicState.mode = 'candidate';
+                        const list = getOrderedCandidates();
+                        const cand = list[deckIndex] || list[0];
+                        if (cand) playCandidateTheme(cand, deckIndex);
+                    } else if (entry.boundingClientRect.top > 0) {
+                        // Scrolled back up above voting section -> resume opening song
+                        playOpeningTheme();
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(votingSec);
+        }
+
+        function unlockAndAutoPlayMusic() {
+            if (hasAutoUnlockedMusic || !soundEnabled) return;
+            hasAutoUnlockedMusic = true;
+            if (isVotingSectionActive) {
+                musicState.mode = 'candidate';
+                const list = getOrderedCandidates();
+                const cand = list[deckIndex] || list[0];
+                if (cand) playCandidateTheme(cand, deckIndex);
+            } else {
+                playOpeningTheme();
+            }
+        }
+        ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, unlockAndAutoPlayMusic, { once: true, passive: true });
+        });
+        window.addEventListener('DOMContentLoaded', initSectionMusicObserver);
+
+        function startSynthLoop(preset) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!musicState.audioCtx) musicState.audioCtx = new AudioCtx();
+                if (musicState.audioCtx.state === 'suspended') musicState.audioCtx.resume();
+
+                musicState.step = 0;
+                const intervalMs = Math.round((60 / preset.tempo) * 500);
+
+                const playStep = () => {
+                    if (!musicState.isPlaying || !soundEnabled) return;
+                    const ctx = musicState.audioCtx;
+                    const now = ctx.currentTime;
+                    const freq = preset.notes[musicState.step % preset.notes.length];
+
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = preset.wave;
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.055, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + intervalMs / 1000 * 0.9);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + intervalMs / 1000);
+                    musicState.step++;
+                };
+
+                playStep();
+                musicState.synthTimer = setInterval(playStep, intervalMs);
+            } catch (e) {}
+        }
+
+        window.toggleCandidateMusic = function() {
+            if (!soundEnabled) {
+                showToast("Aktifkan suara terlebih dahulu di pojok kanan atas.", "info");
+                return;
+            }
+            const list = getOrderedCandidates();
+            const cand = list[musicState.activeIndex] || list[0];
+            if (!cand) return;
+
+            if (musicState.isPlaying) {
+                stopCandidateMusic();
+            } else {
+                playCandidateTheme(cand, musicState.activeIndex);
+            }
+        };
+
+        function getOrderedCandidates() {
+            const list = [...state.candidates];
+            if (!state.settings.hidePodiumH3) {
+                list.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            }
+            return list;
+        }
+
+        window.sendCheer = function(event, emoji) {
+            playSoundFX('pop');
+            const rect = event.currentTarget.getBoundingClientRect();
+            for (let i = 0; i < 4; i++) {
+                const span = document.createElement('span');
+                span.className = 'floating-reaction';
+                span.textContent = emoji;
+                span.style.left = `${rect.left + rect.width / 2 + (Math.random() * 44 - 22)}px`;
+                span.style.top = `${rect.top - 6}px`;
+                span.style.animationDelay = `${i * 0.07}s`;
+                document.body.appendChild(span);
+                setTimeout(() => span.remove(), 1400);
+            }
+        };
+
+        window.shakeMysteryBox = function(overlayEl) {
+            const icon = overlayEl.querySelector('.mystery-icon');
+            if (icon) {
+                icon.classList.remove('animate-shake');
+                void icon.offsetWidth;
+                icon.classList.add('animate-shake');
+            }
+            playSoundFX('pop');
+            showToast("Sabar ya! Pemenang resmi akan dibuka saat puncak acara 🎉", "info");
+        };
+
+        window.toggleHubStats = function() {
+            if (state.settings.hidePodiumH3) {
+                showToast("Statistik Hub disembunyikan selama Mode Rahasia H-3 aktif.", "info");
+                return;
+            }
+            const panel = document.getElementById('hub-stats-panel');
+            const btn = document.getElementById('btn-toggle-hub-stats');
+            panel.classList.toggle('hidden');
+            const isOpen = !panel.classList.contains('hidden');
+            btn.querySelector('span').textContent = isOpen ? 'Tutup Statistik Hub' : 'Lihat Statistik Per Hub';
+            if (isOpen) renderHubStats();
+        };
+
+        function renderHubStats() {
+            const container = document.getElementById('hub-stats-bars');
+            if (!container) return;
+            const totalVotes = state.candidates.reduce((sum, c) => sum + (c.votes || 0), 0);
+
+            const hubTotals = HUB_LIST.map(hub => {
+                const votes = state.candidates
+                    .filter(c => c.hub === hub)
+                    .reduce((sum, c) => sum + (c.votes || 0), 0);
+                return { hub, votes };
+            }).sort((a, b) => b.votes - a.votes);
+
+            container.innerHTML = hubTotals.map(item => {
+                const pct = totalVotes > 0 ? Math.round((item.votes / totalVotes) * 100) : 0;
+                return `
+                    <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-semibold text-white"><i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i>Hub ${item.hub}</span>
+                            <span class="font-mono text-amber-300 font-bold">${item.votes} suara (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // 1. DEVICE FINGERPRINT & PUBLIC IP DETECTION (ANTI-CHEAT)
+        // =====================================================================
+        function generateDeviceFingerprint() {
+            let storedId = null;
+            try { storedId = localStorage.getItem('timc_2026_device_id'); } catch (e) {}
+            if (storedId) return storedId;
+
+            const traits = [
+                navigator.userAgent,
+                navigator.language,
+                screen.width + 'x' + screen.height,
+                screen.colorDepth,
+                new Date().getTimezoneOffset(),
+                navigator.hardwareConcurrency || '4'
+            ].join('|');
+
+            let hash = 0;
+            for (let i = 0; i < traits.length; i++) {
+                const char = traits.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            const deviceId = 'DEV-' + Math.abs(hash).toString(16).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+            try { localStorage.setItem('timc_2026_device_id', deviceId); } catch (e) {}
+            return deviceId;
+        }
+
+        async function detectVoterIdentity() {
+            state.voter.deviceId = generateDeviceFingerprint();
+            document.getElementById('display-device-id').textContent = state.voter.deviceId;
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 4500);
+                const res = await fetch('https://api.ipify.org?format=json', { signal: controller.signal });
+                clearTimeout(timeoutId);
+                const data = await res.json();
+                state.voter.ip = data.ip || 'IP-UNKNOWN';
+            } catch (err) {
+                state.voter.ip = 'FP-' + state.voter.deviceId;
+            }
+
+            document.getElementById('display-user-ip').textContent = state.voter.ip;
+            checkIfAlreadyVoted();
+        }
+
+        function checkIfAlreadyVoted() {
+            let localVote = null;
+            try {
+                const raw = localStorage.getItem('timc_2026_voted_record');
+                if (raw) localVote = JSON.parse(raw);
+            } catch (e) {}
+
+            const matchedLog = state.voteLogs.find(log => 
+                (log.ip && log.ip === state.voter.ip && !state.voter.ip.startsWith('FP-')) || 
+                (log.deviceId && log.deviceId === state.voter.deviceId)
+            );
+
+            if (matchedLog || localVote) {
+                state.voter.hasVoted = true;
+                state.voter.votedCandidateId = matchedLog ? matchedLog.candidateId : localVote.candidateId;
+                state.voter.votedCandidateName = matchedLog ? matchedLog.candidateName : localVote.candidateName;
+            } else {
+                state.voter.hasVoted = false;
+                state.voter.votedCandidateId = null;
+                state.voter.votedCandidateName = null;
+            }
+
+            updateVoterBannerUI();
+            renderCandidates();
+        }
+
+        function updateVoterBannerUI() {
+            // Kept silent in background; anti-duplicate IP/device protection remains active.
+        }
+
+        // =====================================================================
+        // 2. FIREBASE INITIALIZATION & REAL-TIME LISTENERS
+        // =====================================================================
+        let countdownInterval = null;
+
+        function startCountdownTimer() {
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            const updateTimer = () => {
+                const deadlineStr = state.settings.votingDeadline || "2027-01-01T00:00";
+                const isoWithWib = deadlineStr.includes('+') || deadlineStr.includes('Z') ? deadlineStr : `${deadlineStr}:00+07:00`;
+                const targetTime = new Date(isoWithWib).getTime();
+                const now = Date.now();
+                const diff = targetTime - now;
+
+                const labelEl = document.getElementById('countdown-label');
+                const formattedDate = new Date(isoWithWib).toLocaleString('id-ID', {
+                    day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                if (isNaN(targetTime) || diff <= 0) {
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-minutes').textContent = '00';
+                    document.getElementById('cd-seconds').textContent = '00';
+                    labelEl.innerHTML = `<span class="text-rose-400"><i class="fa-solid fa-lock mr-1"></i> Voting Telah Ditutup (${formattedDate} WIB)</span>`;
+
+                    if (!state.isVotingClosed) {
+                        state.isVotingClosed = true;
+                        updateVoterBannerUI();
+                        renderCandidates();
+                    }
+                    return;
+                }
+
+                if (state.isVotingClosed) {
+                    state.isVotingClosed = false;
+                    updateVoterBannerUI();
+                    renderCandidates();
+                }
+
+                labelEl.textContent = `Menuju Penutupan Voting • ${formattedDate} WIB`;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            };
+
+            updateTimer();
+            countdownInterval = setInterval(updateTimer, 1000);
+        }
+
+        async function initApp() {
+            initParticles();
+            initScrollReveal();
+            startCountdownTimer();
+            await detectVoterIdentity();
+
+            if (!firebaseConfig) {
+                enableOfflineDemoMode();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+
+                updateConnectionStatus(true, "Live Sync Aktif");
+                await seedInitialDataIfNeeded();
+                setupRealtimeListeners();
+
+            } catch (error) {
+                console.error("Firebase Init Error:", error);
+                enableOfflineDemoMode();
+            }
+        }
+
+        function enableOfflineDemoMode() {
+            isOfflineFallback = true;
+            updateConnectionStatus(false, "Mode Lokal (Preview)");
+            state.candidates = INITIAL_DUMMY_CANDIDATES.map((c, idx) => ({ id: 'local-' + idx, ...c }));
+            renderAll();
+        }
+
+        function updateConnectionStatus(online, text) {
+            const dot = document.getElementById('status-dot');
+            const label = document.getElementById('status-text');
+            if (!dot || !label) return;
+            if (online) {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
+                label.textContent = text;
+                label.className = "text-emerald-400 font-medium";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-amber-400";
+                label.textContent = text;
+            }
+        }
+
+        async function seedInitialDataIfNeeded() {
+            if (!currentUser || isOfflineFallback) return;
+
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
+            const settingsSnap = await getDoc(settingsRef);
+            if (!settingsSnap.exists()) await setDoc(settingsRef, state.settings);
+
+            const candCol = collection(db, 'artifacts', appId, 'public', 'data', 'candidates');
+            const candSnap = await getDocs(candCol);
+            if (candSnap.empty) {
+                for (const cand of INITIAL_DUMMY_CANDIDATES) {
+                    await addDoc(candCol, cand);
+                }
+            }
+        }
+
+        function setupRealtimeListeners() {
+            if (!currentUser || isOfflineFallback) return;
+
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
+            onSnapshot(settingsRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    state.settings = { ...state.settings, ...docSnap.data() };
+                    startCountdownTimer();
+                    renderVisibilityAndTL();
+                    syncAdminFormsWithState();
+                }
+            }, (err) => console.error("Settings snapshot error:", err));
+
+            const candCol = collection(db, 'artifacts', appId, 'public', 'data', 'candidates');
+            onSnapshot(candCol, (snapshot) => {
+                const list = [];
+                snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                list.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+                state.candidates = list;
+                renderAll();
+            }, (err) => console.error("Candidates snapshot error:", err));
+
+            const logsCol = collection(db, 'artifacts', appId, 'public', 'data', 'vote_logs');
+            onSnapshot(logsCol, (snapshot) => {
+                const logs = [];
+                snapshot.forEach((d) => logs.push({ id: d.id, ...d.data() }));
+                logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                state.voteLogs = logs;
+                checkIfAlreadyVoted();
+                renderAdminVoteLogs();
+            }, (err) => console.error("Logs snapshot error:", err));
+        }
+
+        // =====================================================================
+        // 3. VOTING ACTION (CONFIRMATION + 1 IP / 1 DEVICE = 1 VOTE)
+        // =====================================================================
+        window.requestVoteConfirm = function(candidateId) {
+            if (state.isVotingClosed) {
+                showToast("Maaf, waktu voting telah ditutup!", "error");
+                return;
+            }
+            if (state.voter.hasVoted) {
+                showToast("Anda sudah menggunakan hak suara Anda!", "error");
+                return;
+            }
+            const candidate = state.candidates.find(c => c.id === candidateId);
+            if (!candidate) return;
+
+            playSoundFX('pop');
+            openConfirmModal(
+                "Konfirmasi Pilihan Suara",
+                `Anda akan memberikan 1 suara sah untuk "${candidate.name}" (Hub ${candidate.hub}). Pilihan tidak dapat diubah setelah dikirim.`,
+                () => window.castVote(candidateId),
+                false
+            );
+        };
+
+        window.castVote = async function(candidateId) {
+            if (state.isVotingClosed) {
+                showToast("Maaf, waktu voting telah ditutup!", "error");
+                return;
+            }
+            if (state.voter.hasVoted) {
+                showToast("Anda sudah menggunakan hak suara Anda!", "error");
+                return;
+            }
+
+            const candidate = state.candidates.find(c => c.id === candidateId);
+            if (!candidate) return;
+
+            state.voter.hasVoted = true;
+            state.voter.votedCandidateId = candidate.id;
+            state.voter.votedCandidateName = candidate.name;
+            updateVoterBannerUI();
+            renderCandidates();
+
+            const voteRecord = {
+                ip: state.voter.ip,
+                deviceId: state.voter.deviceId,
+                candidateId: candidate.id,
+                candidateName: candidate.name,
+                hub: candidate.hub,
+                timestamp: Date.now()
+            };
+
+            try {
+                localStorage.setItem('timc_2026_voted_record', JSON.stringify(voteRecord));
+            } catch (e) {}
+
+            if (!isOfflineFallback && currentUser) {
+                try {
+                    const candRef = doc(db, 'artifacts', appId, 'public', 'data', 'candidates', candidate.id);
+                    const logsCol = collection(db, 'artifacts', appId, 'public', 'data', 'vote_logs');
+                    await updateDoc(candRef, { votes: (candidate.votes || 0) + 1 });
+                    await addDoc(logsCol, voteRecord);
+                } catch (err) {
+                    console.error("Vote submission error:", err);
+                    showToast("Gagal menyimpan suara ke server. Coba lagi.", "error");
+                    return;
+                }
+            } else {
+                candidate.votes = (candidate.votes || 0) + 1;
+                state.candidates.sort((a, b) => b.votes - a.votes);
+                state.voteLogs.unshift(voteRecord);
+                renderAll();
+            }
+
+            closeModal('candidate-detail-modal');
+            playSoundFX('vote');
+            triggerCelebration();
+            showToast(`Berhasil! Suara Anda untuk ${candidate.name} telah tercatat.`, "success");
+        };
+
+        function triggerCelebration() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 95,
+                    spread: 75,
+                    origin: { y: 0.65 },
+                    colors: ['#fbbf24', '#34d399', '#60a5fa', '#f472b6']
+                });
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 45,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#fbbf24', '#f59e0b', '#fef08a']
+                    });
+                    confetti({
+                        particleCount: 45,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#fbbf24', '#34d399', '#60a5fa']
+                    });
+                }, 220);
+            }
+        }
+
+        // =====================================================================
+        // 4. RENDERING FUNCTIONS (STATS, PODIUM, PILLS, CANDIDATES, TL AWARDS)
+        // =====================================================================
+        function renderAll() {
+            renderHeroStats();
+            renderPodium();
+            renderCandidates();
+            renderVisibilityAndTL();
+            renderAdminCandidatesList();
+            renderAdminVoteLogs();
+            syncAdminFormsWithState();
+            if (!document.getElementById('hub-stats-panel')?.classList.contains('hidden')) {
+                renderHubStats();
+            }
+            attachTiltEffects();
+        }
+
+        function renderHeroStats() {
+            const totalCandEl = document.getElementById('stat-total-candidates');
+            const totalVotesEl = document.getElementById('stat-total-votes');
+            if (totalCandEl) totalCandEl.textContent = state.candidates.length;
+            if (totalVotesEl) {
+                const total = state.candidates.reduce((sum, c) => sum + (c.votes || 0), 0);
+                totalVotesEl.textContent = state.settings.hidePodiumH3 ? 'Rahasia' : total;
+            }
+        }
+
+        let deckIndex = 0;
+
+        window.jumpToCandidateCard = function(index) {
+            const list = getOrderedCandidates();
+            if (!list.length) return;
+            deckIndex = ((index % list.length) + list.length) % list.length;
+            renderCandidates();
+            const activeCand = list[deckIndex];
+            if (activeCand) {
+                playSoundFX('pop');
+                if (soundEnabled) playCandidateTheme(activeCand, deckIndex);
+            }
+        };
+
+        window.openCurrentCandidateDetail = function() {
+            const list = getOrderedCandidates();
+            const cand = list[deckIndex] || list[0];
+            if (cand) openCandidateDetail(cand.id);
+        };
+
+        window.swipeDeck = function(direction) {
+            const list = getOrderedCandidates();
+            if (!list.length) return;
+            const currentCand = list[deckIndex];
+            const topCard = document.querySelector('#candidates-grid .deck-card-top');
+
+            if (direction === 'right') {
+                if (state.isVotingClosed) {
+                    showToast("Maaf, waktu voting telah ditutup!", "error");
+                    return;
+                }
+                if (state.voter.hasVoted) {
+                    showToast("Anda sudah menggunakan hak suara Anda!", "error");
+                    return;
+                }
+                if (topCard) {
+                    topCard.style.transition = 'transform 0.25s ease';
+                    topCard.style.transform = 'translateX(45px) rotate(6deg)';
+                    setTimeout(() => { topCard.style.transform = ''; }, 240);
+                }
+                if (currentCand) requestVoteConfirm(currentCand.id);
+                return;
+            }
+
+            // Swipe left -> fly out smoothly and advance to next candidate + auto-play their song
+            const nextCard = document.querySelector('#candidates-grid .deck-card-next');
+            if (topCard) {
+                topCard.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                topCard.style.transform = 'translate3d(-135%, 18px, 0) rotate(-14deg)';
+                topCard.style.opacity = '0';
+            }
+            if (nextCard) {
+                nextCard.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                nextCard.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                nextCard.style.opacity = '1';
+            }
+
+            setTimeout(() => {
+                deckIndex = (deckIndex + 1) % list.length;
+                renderCandidates();
+                const nextCand = list[deckIndex];
+                if (nextCand && soundEnabled) {
+                    playCandidateTheme(nextCand, deckIndex);
+                }
+            }, topCard ? 250 : 0);
+        };
+
+        function initBumbleDeckInteractions() {
+            const topCard = document.querySelector('#candidates-grid .deck-card-top');
+            const nextCard = document.querySelector('#candidates-grid .deck-card-next');
+            if (!topCard || topCard.dataset.deckBound) return;
+            topCard.dataset.deckBound = '1';
+
+            let startX = 0;
+            let startY = 0;
+            let currentX = 0;
+            let isDragging = false;
+            let axisLocked = null; // 'x' or 'y'
+            let moved = false;
+            let rafId = null;
+
+            const voteStamp = topCard.querySelector('.stamp-vote');
+            const skipStamp = topCard.querySelector('.stamp-skip');
+
+            const applyFrame = () => {
+                rafId = null;
+                if (!isDragging) return;
+                const rotate = currentX * 0.055;
+                topCard.style.transform = `translate3d(${currentX}px, 0, 0) rotate(${rotate}deg)`;
+
+                const progress = Math.min(1, Math.abs(currentX) / 140);
+                if (nextCard) {
+                    const nextScale = 0.95 + 0.05 * progress;
+                    const nextY = 12 - 12 * progress;
+                    const nextOp = 0.78 + 0.22 * progress;
+                    nextCard.style.transform = `translate3d(0, ${nextY}px, 0) scale(${nextScale})`;
+                    nextCard.style.opacity = nextOp;
+                }
+
+                if (voteStamp && skipStamp) {
+                    const ratio = Math.min(1, Math.abs(currentX) / 85);
+                    if (currentX > 12) {
+                        voteStamp.style.opacity = ratio;
+                        skipStamp.style.opacity = 0;
+                    } else if (currentX < -12) {
+                        skipStamp.style.opacity = ratio;
+                        voteStamp.style.opacity = 0;
+                    } else {
+                        voteStamp.style.opacity = 0;
+                        skipStamp.style.opacity = 0;
+                    }
+                }
+            };
+
+            const onStart = (clientX, clientY) => {
+                isDragging = true;
+                axisLocked = null;
+                moved = false;
+                startX = clientX;
+                startY = clientY;
+                currentX = 0;
+                topCard.style.transition = 'none';
+                if (nextCard) nextCard.style.transition = 'none';
+            };
+
+            const onMove = (clientX, clientY, e) => {
+                if (!isDragging) return;
+                const dx = clientX - startX;
+                const dy = clientY - startY;
+
+                if (!axisLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+                    axisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+                }
+                if (axisLocked === 'y') {
+                    isDragging = false;
+                    return;
+                }
+                if (axisLocked === 'x' && e && e.cancelable) {
+                    e.preventDefault();
+                }
+
+                currentX = dx;
+                if (Math.abs(currentX) > 8) moved = true;
+                if (!rafId) rafId = requestAnimationFrame(applyFrame);
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                if (voteStamp) voteStamp.style.opacity = 0;
+                if (skipStamp) skipStamp.style.opacity = 0;
+
+                if (currentX > 85) {
+                    topCard.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+                    topCard.style.transform = '';
+                    if (nextCard) {
+                        nextCard.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+                        nextCard.style.transform = 'translate3d(0, 12px, 0) scale(0.95)';
+                        nextCard.style.opacity = '0.78';
+                    }
+                    window.swipeDeck('right');
+                } else if (currentX < -85) {
+                    window.swipeDeck('left');
+                } else {
+                    topCard.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
+                    topCard.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+                    if (nextCard) {
+                        nextCard.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+                        nextCard.style.transform = 'translate3d(0, 12px, 0) scale(0.95)';
+                        nextCard.style.opacity = '0.78';
+                    }
+                }
+            };
+
+            topCard.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button')) return;
+                onStart(e.clientX, e.clientY);
+            });
+            window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY, e));
+            window.addEventListener('mouseup', onEnd);
+
+            topCard.addEventListener('touchstart', (e) => {
+                if (e.target.closest('button')) return;
+                onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            topCard.addEventListener('touchmove', (e) => {
+                if (isDragging) onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+            }, { passive: false });
+            topCard.addEventListener('touchend', onEnd);
+
+            topCard.addEventListener('click', (e) => {
+                if (moved) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                }
+            }, true);
+        }
+
+        function renderPodium() {
+            const sorted = [...state.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            const totalAllVotes = sorted.reduce((sum, item) => sum + (item.votes || 0), 0);
+            const getPct = (v) => totalAllVotes > 0 ? Math.round(((v || 0) / totalAllVotes) * 100) : 0;
+
+            const top1 = sorted[0];
+            const top2 = sorted[1];
+            const top3 = sorted[2];
+
+            const r1El = document.getElementById('podium-rank-1');
+            r1El.innerHTML = top1 ? `
+                <div onclick="openCandidateDetail('${top1.id}')" class="cursor-pointer relative flex flex-col items-center w-full group">
+                    <div class="text-[#E5C158] text-xl sm:text-3xl mb-1.5 sm:mb-2">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="relative mb-2 sm:mb-3">
+                        <img src="${escapeHtml(top1.photo || getDefaultAvatar(top1.name))}" onerror="this.src='${getDefaultAvatar(top1.name)}'" 
+                            class="w-16 h-16 sm:w-28 sm:h-28 rounded-full object-cover border-2 sm:border-4 border-[#E5C158] gold-glow group-hover:scale-105 transition-transform">
+                        <span class="absolute -bottom-1.5 sm:-bottom-2 left-1/2 -translate-x-1/2 px-2 sm:px-3 py-0.5 rounded-full bg-[#E5C158] text-zinc-950 font-extrabold text-[10px] sm:text-xs shadow-md">
+                            #1
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xs sm:text-xl text-[#F4F1EA] text-center line-clamp-1 w-full px-1 group-hover:text-[#E5C158] transition-colors">${escapeHtml(top1.name)}</h3>
+                    <span class="text-[10px] sm:text-xs text-[#E5C158]/90 font-medium mb-2 sm:mb-3 truncate max-w-full">Hub ${escapeHtml(top1.hub)}</span>
+                    <div class="w-full h-24 sm:h-44 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-t from-[#E5C158]/20 via-[#E5C158]/10 to-[#E5C158]/25 border-t-2 border-x border-[#E5C158]/50 flex flex-col items-center justify-center p-2 sm:p-4 gold-glow">
+                        <span class="text-lg sm:text-3xl font-display font-extrabold text-[#E5C158]">${top1.votes || 0}</span>
+                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-300 font-semibold text-center">${getPct(top1.votes)}%</span>
+                        <div class="w-4/5 sm:w-3/4 h-1 sm:h-1.5 rounded-full bg-zinc-950/70 mt-1.5 sm:mt-2.5 overflow-hidden">
+                            <div class="h-full bg-[#E5C158] rounded-full" style="width: ${getPct(top1.votes)}%"></div>
+                        </div>
+                    </div>
+                </div>
+            ` : `<div class="text-zinc-600 text-xs sm:text-sm py-8 text-center">Menunggu #1</div>`;
+
+            const r2El = document.getElementById('podium-rank-2');
+            r2El.innerHTML = top2 ? `
+                <div onclick="openCandidateDetail('${top2.id}')" class="cursor-pointer relative flex flex-col items-center w-full group">
+                    <div class="relative mb-2 sm:mb-3">
+                        <img src="${escapeHtml(top2.photo || getDefaultAvatar(top2.name))}" onerror="this.src='${getDefaultAvatar(top2.name)}'" 
+                            class="w-14 h-14 sm:w-24 sm:h-24 rounded-full object-cover border-2 sm:border-4 border-zinc-300 silver-glow group-hover:scale-105 transition-transform">
+                        <span class="absolute -bottom-1.5 sm:-bottom-2 left-1/2 -translate-x-1/2 px-2 sm:px-2.5 py-0.5 rounded-full bg-zinc-300 text-zinc-950 font-extrabold text-[10px] sm:text-xs shadow-md">
+                            #2
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xs sm:text-lg text-[#F4F1EA] text-center line-clamp-1 w-full px-1 group-hover:text-zinc-200 transition-colors">${escapeHtml(top2.name)}</h3>
+                    <span class="text-[10px] sm:text-xs text-zinc-400 font-medium mb-2 sm:mb-3 truncate max-w-full">Hub ${escapeHtml(top2.hub)}</span>
+                    <div class="w-full h-20 sm:h-32 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-t from-zinc-400/15 to-zinc-300/20 border-t-2 border-x border-zinc-300/40 flex flex-col items-center justify-center p-2 sm:p-4 silver-glow">
+                        <span class="text-base sm:text-2xl font-display font-extrabold text-zinc-200">${top2.votes || 0}</span>
+                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-400 font-semibold text-center">${getPct(top2.votes)}%</span>
+                        <div class="w-4/5 sm:w-3/4 h-1 sm:h-1.5 rounded-full bg-zinc-950/70 mt-1.5 sm:mt-2 overflow-hidden">
+                            <div class="h-full bg-zinc-300 rounded-full" style="width: ${getPct(top2.votes)}%"></div>
+                        </div>
+                    </div>
+                </div>
+            ` : `<div class="text-zinc-600 text-xs sm:text-sm py-8 text-center">Menunggu #2</div>`;
+
+            const r3El = document.getElementById('podium-rank-3');
+            r3El.innerHTML = top3 ? `
+                <div onclick="openCandidateDetail('${top3.id}')" class="cursor-pointer relative flex flex-col items-center w-full group">
+                    <div class="relative mb-2 sm:mb-3">
+                        <img src="${escapeHtml(top3.photo || getDefaultAvatar(top3.name))}" onerror="this.src='${getDefaultAvatar(top3.name)}'" 
+                            class="w-14 h-14 sm:w-24 sm:h-24 rounded-full object-cover border-2 sm:border-4 border-[#C87D4B] bronze-glow group-hover:scale-105 transition-transform">
+                        <span class="absolute -bottom-1.5 sm:-bottom-2 left-1/2 -translate-x-1/2 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#C87D4B] text-white font-extrabold text-[10px] sm:text-xs shadow-md">
+                            #3
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xs sm:text-lg text-[#F4F1EA] text-center line-clamp-1 w-full px-1 group-hover:text-[#e09f72] transition-colors">${escapeHtml(top3.name)}</h3>
+                    <span class="text-[10px] sm:text-xs text-[#C87D4B] font-medium mb-2 sm:mb-3 truncate max-w-full">Hub ${escapeHtml(top3.hub)}</span>
+                    <div class="w-full h-16 sm:h-28 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-t from-[#C87D4B]/15 to-[#C87D4B]/20 border-t-2 border-x border-[#C87D4B]/40 flex flex-col items-center justify-center p-2 sm:p-4 bronze-glow">
+                        <span class="text-base sm:text-2xl font-display font-extrabold text-[#e09f72]">${top3.votes || 0}</span>
+                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-400 font-semibold text-center">${getPct(top3.votes)}%</span>
+                        <div class="w-4/5 sm:w-3/4 h-1 sm:h-1.5 rounded-full bg-zinc-950/70 mt-1.5 sm:mt-2 overflow-hidden">
+                            <div class="h-full bg-[#C87D4B] rounded-full" style="width: ${getPct(top3.votes)}%"></div>
+                        </div>
+                    </div>
+                </div>
+            ` : `<div class="text-zinc-600 text-xs sm:text-sm py-8 text-center">Menunggu #3</div>`;
+        }
+
+        window.openCandidateDetail = function(candidateId) {
+            const sorted = [...state.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            const totalVotes = sorted.reduce((sum, c) => sum + (c.votes || 0), 0);
+            const rankIdx = sorted.findIndex(c => c.id === candidateId);
+            const cand = sorted[rankIdx];
+            if (!cand) return;
+
+            playSoundFX('pop');
+            document.getElementById('detail-cand-photo').src = cand.photo || getDefaultAvatar(cand.name);
+            document.getElementById('detail-cand-name').textContent = cand.name;
+            document.getElementById('detail-cand-hub').innerHTML = `<i class="fa-solid fa-location-dot"></i> Hub ${escapeHtml(cand.hub)}`;
+
+            const rankBadge = document.getElementById('detail-cand-rank-badge');
+            const statsBox = document.getElementById('detail-cand-stats-box');
+            if (state.settings.hidePodiumH3) {
+                rankBadge.classList.add('hidden');
+                statsBox.classList.add('hidden');
+            } else {
+                rankBadge.classList.remove('hidden');
+                rankBadge.textContent = `Peringkat #${rankIdx + 1}`;
+                statsBox.classList.remove('hidden');
+                const pct = totalVotes > 0 ? Math.round(((cand.votes || 0) / totalVotes) * 100) : 0;
+                document.getElementById('detail-cand-votes').textContent = `${cand.votes || 0} Suara (${pct}%)`;
+                document.getElementById('detail-cand-bar').style.width = `${pct}%`;
+            }
+
+            const actionsEl = document.getElementById('detail-cand-actions');
+            const isMyChoice = state.voter.hasVoted && state.voter.votedCandidateId === cand.id;
+
+            if (isMyChoice) {
+                actionsEl.innerHTML = `
+                    <button disabled class="w-full py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> Pilihan Anda Tercatat
+                    </button>
+                `;
+            } else if (state.isVotingClosed) {
+                actionsEl.innerHTML = `
+                    <button disabled class="w-full py-3 rounded-xl bg-rose-950/50 border border-rose-500/30 text-rose-400 font-semibold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock"></i> Voting Telah Ditutup
+                    </button>
+                `;
+            } else if (state.voter.hasVoted) {
+                actionsEl.innerHTML = `
+                    <button disabled class="w-full py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-semibold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock"></i> Anda Sudah Menggunakan Hak Suara
+                    </button>
+                `;
+            } else {
+                actionsEl.innerHTML = `
+                    <button onclick="requestVoteConfirm('${cand.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition-all">
+                        <i class="fa-solid fa-heart"></i> Vote ${escapeHtml(cand.name)}
+                    </button>
+                `;
+            }
+
+            document.getElementById('candidate-detail-modal').classList.remove('hidden');
+        };
+
+        window.renderCandidates = function() {
+            const grid = document.getElementById('candidates-grid');
+            const dotsEl = document.getElementById('carousel-dots');
+            const list = getOrderedCandidates();
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center text-center glass-panel rounded-3xl border border-white/[0.08] p-6">
+                        <i class="fa-solid fa-user-slash text-3xl text-zinc-600 mb-3"></i>
+                        <p class="text-zinc-400 text-sm">Belum ada kandidat terdaftar.</p>
+                    </div>
+                `;
+                if (dotsEl) dotsEl.innerHTML = '';
+                return;
+            }
+
+            if (deckIndex >= list.length) deckIndex = 0;
+            const totalAllVotes = list.reduce((sum, c) => sum + (c.votes || 0), 0);
+
+            // Render up to 3 stacked cards (back-to-front so top card is last in DOM)
+            const visibleCount = Math.min(3, list.length);
+            const stackHtml = [];
+
+            for (let offset = visibleCount - 1; offset >= 0; offset--) {
+                const idx = (deckIndex + offset) % list.length;
+                const cand = list[idx];
+                const isTop = offset === 0;
+                const isMyChoice = state.voter.hasVoted && state.voter.votedCandidateId === cand.id;
+                const pct = totalAllVotes > 0 ? Math.round(((cand.votes || 0) / totalAllVotes) * 100) : 0;
+
+                const scale = 1 - offset * 0.05;
+                const translateY = offset * 12;
+                const opacity = 1 - offset * 0.22;
+
+                const voteBadge = state.settings.hidePodiumH3
+                    ? `<span class="text-xs font-medium text-zinc-300"><i class="fa-solid fa-eye-slash mr-1"></i>Rahasia H-3</span>`
+                    : `<span class="text-xs font-bold text-[#E5C158]">${cand.votes || 0} Suara (${pct}%)</span>`;
+
+                const rankPill = !state.settings.hidePodiumH3 && idx < 3
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-[#E5C158] text-zinc-950 text-xs font-extrabold">#${idx + 1}</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg bg-zinc-950/75 border border-white/10 text-zinc-300 text-xs font-semibold">${idx + 1}/${list.length}</span>`;
+
+                stackHtml.push(`
+                    <div ${isTop ? `onclick="openCandidateDetail('${cand.id}')"` : ''}
+                        style="transform: translate3d(0, ${translateY}px, 0) scale(${scale}); opacity: ${opacity}; z-index: ${10 - offset}; will-change: transform, opacity;"
+                        class="${isTop ? 'deck-card-top cursor-grab active:cursor-grabbing' : offset === 1 ? 'deck-card-next pointer-events-none' : 'pointer-events-none'} absolute inset-0 rounded-3xl overflow-hidden bg-zinc-950 border ${isMyChoice ? 'border-emerald-500/70' : 'border-white/[0.12]'} shadow-2xl flex flex-col justify-end">
+                        <img src="${escapeHtml(cand.photo || getDefaultAvatar(cand.name))}" onerror="this.src='${getDefaultAvatar(cand.name)}'"
+                            alt="${escapeHtml(cand.name)}" decoding="async" draggable="false" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-transparent"></div>
+
+                        ${isTop ? `
+                            <div class="stamp-vote opacity-0 pointer-events-none absolute top-14 left-6 px-4 py-1.5 rounded-xl border-4 border-emerald-400 text-emerald-400 font-display font-extrabold text-xl tracking-wider -rotate-12 bg-zinc-950/50 backdrop-blur-sm">
+                                VOTE ❤️
+                            </div>
+                            <div class="stamp-skip opacity-0 pointer-events-none absolute top-14 right-6 px-4 py-1.5 rounded-xl border-4 border-rose-400 text-rose-400 font-display font-extrabold text-xl tracking-wider rotate-12 bg-zinc-950/50 backdrop-blur-sm">
+                                NEXT →
+                            </div>
+                        ` : ''}
+
+                        <div class="relative z-10 p-5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-zinc-950/80 backdrop-blur-md border border-white/10 text-xs font-medium text-zinc-200">
+                                    <i class="fa-solid fa-location-dot text-[#E5C158] mr-1"></i>Hub ${escapeHtml(cand.hub)}
+                                </span>
+                                ${rankPill}
+                            </div>
+
+                            <div>
+                                <h3 class="font-serif font-bold text-2xl text-[#F4F1EA] leading-tight">${escapeHtml(cand.name)}</h3>
+                                <div class="flex items-center justify-between mt-1">
+                                    ${voteBadge}
+                                    ${isMyChoice ? '<span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Pilihan Anda</span>' : ''}
+                                </div>
+                            </div>
+
+                            ${!state.settings.hidePodiumH3 ? `
+                                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                                    <div class="h-full rounded-full bg-[#E5C158] transition-all duration-500" style="width: ${pct}%"></div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `);
+            }
+
+            grid.innerHTML = stackHtml.join('');
+
+            if (dotsEl) {
+                dotsEl.innerHTML = list.map((_, idx) => `
+                    <button type="button" onclick="jumpToCandidateCard(${idx})" aria-label="Kandidat ${idx + 1}"
+                        class="${idx === deckIndex ? 'h-2 w-6 bg-[#E5C158]' : 'h-2 w-2 bg-zinc-700 hover:bg-zinc-500'} rounded-full transition-all duration-300"></button>
+                `).join('');
+            }
+
+            const topCand = list[deckIndex];
+            if (topCand) {
+                musicState.activeCandidateId = topCand.id;
+                musicState.activeIndex = deckIndex;
+                updateMusicBarUI(topCand, deckIndex);
+            }
+
+            initBumbleDeckInteractions();
+        };
+
+        function renderVisibilityAndTL() {
+            const podiumOverlay = document.getElementById('podium-mystery-overlay');
+            if (state.settings.hidePodiumH3) {
+                podiumOverlay.classList.remove('hidden');
+                document.getElementById('hub-stats-panel')?.classList.add('hidden');
+            } else {
+                podiumOverlay.classList.add('hidden');
+            }
+
+            const tlOverlay1 = document.getElementById('overlay-tl-1');
+            const tlOverlay2 = document.getElementById('overlay-tl-2');
+            if (state.settings.hideTlAwardsH3) {
+                tlOverlay1.classList.remove('hidden');
+                tlOverlay2.classList.remove('hidden');
+            } else {
+                tlOverlay1.classList.add('hidden');
+                tlOverlay2.classList.add('hidden');
+            }
+
+            const tg = state.settings.tergacor || {};
+            document.getElementById('content-tergacor').innerHTML = `
+                <img src="${escapeHtml(tg.photo || getDefaultAvatar(tg.name))}" onerror="this.src='${getDefaultAvatar(tg.name)}'" 
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-amber-400/60 shadow-lg shrink-0">
+                <div class="text-center sm:text-left space-y-2">
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">${escapeHtml(tg.name || 'Belum Ditentukan')}</h3>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 text-xs font-semibold text-amber-300">
+                        <i class="fa-solid fa-location-dot"></i> Hub ${escapeHtml(tg.hub || '-')}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
+                        "${escapeHtml(tg.desc || 'Pencapaian luar biasa sepanjang tahun 2026.')}"
+                    </p>
+                </div>
+            `;
+
+            const hb = state.settings.hubTerbaik || {};
+            document.getElementById('content-hub-terbaik').innerHTML = `
+                <img src="${escapeHtml(hb.photo || getDefaultAvatar(hb.name))}" onerror="this.src='${getDefaultAvatar(hb.name)}'" 
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-emerald-400/60 shadow-lg shrink-0">
+                <div class="text-center sm:text-left space-y-2">
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">${escapeHtml(hb.name || 'Belum Ditentukan')}</h3>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/90 text-xs font-semibold text-emerald-300">
+                        <i class="fa-solid fa-users"></i> ${escapeHtml(hb.lead || 'Tim Operasional Hub')}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
+                        "${escapeHtml(hb.desc || 'Hub dengan performa dan kekompakan terbaik tahun 2026.')}"
+                    </p>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // 5. ADMIN PANEL LOGIC (PIN: 0006, CRUD, CANVAS IMAGE COMPRESSION)
+        // =====================================================================
+        window.openAdminModal = function() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('pin-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        window.verifyAdminPin = function(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === '0006') {
+                closeModal('pin-modal');
+                syncAdminFormsWithState();
+                renderAdminCandidatesList();
+                renderAdminVoteLogs();
+                document.getElementById('admin-panel-modal').classList.remove('hidden');
+                playSoundFX('pop');
+                showToast("Otorisasi berhasil. Selamat datang, Team Leader!", "success");
+            } else {
+                document.getElementById('admin-pin-input').value = '';
+                showToast("PIN akses tidak valid!", "error");
+            }
+        };
+
+        window.switchAdminTab = function(tabId) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('border-amber-500', 'text-amber-400');
+                btn.classList.add('border-transparent', 'text-slate-400');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            activeBtn.classList.add('border-amber-500', 'text-amber-400');
+        };
+
+        function syncAdminFormsWithState() {
+            document.getElementById('toggle-hide-podium').checked = !!state.settings.hidePodiumH3;
+            document.getElementById('toggle-hide-tl').checked = !!state.settings.hideTlAwardsH3;
+            document.getElementById('voting-deadline-input').value = state.settings.votingDeadline || "2027-01-01T00:00";
+            const openingInput = document.getElementById('opening-song-url');
+            if (openingInput) openingInput.value = state.settings.openingSongUrl || '';
+            const openingStartInput = document.getElementById('opening-song-start');
+            if (openingStartInput) openingStartInput.value = state.settings.openingSongStart || '';
+
+            const tg = state.settings.tergacor || {};
+            document.getElementById('tl-tergacor-name').value = tg.name || '';
+            document.getElementById('tl-tergacor-hub').value = tg.hub || 'Cirebon';
+            document.getElementById('tl-tergacor-photo').value = tg.photo || '';
+            document.getElementById('tl-tergacor-desc').value = tg.desc || '';
+            document.getElementById('preview-tergacor').src = tg.photo || getDefaultAvatar(tg.name);
+
+            const hb = state.settings.hubTerbaik || {};
+            document.getElementById('tl-hub-name').value = hb.name || 'Hub Cirebon';
+            document.getElementById('tl-hub-lead').value = hb.lead || '';
+            document.getElementById('tl-hub-photo').value = hb.photo || '';
+            document.getElementById('tl-hub-desc').value = hb.desc || '';
+            document.getElementById('preview-hub').src = hb.photo || getDefaultAvatar(hb.name);
+        }
+
+        window.saveVisibilitySettings = async function() {
+            const hidePodiumH3 = document.getElementById('toggle-hide-podium').checked;
+            const hideTlAwardsH3 = document.getElementById('toggle-hide-tl').checked;
+
+            state.settings.hidePodiumH3 = hidePodiumH3;
+            state.settings.hideTlAwardsH3 = hideTlAwardsH3;
+            renderAll();
+
+            if (!isOfflineFallback && currentUser) {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
+                await setDoc(settingsRef, state.settings, { merge: true });
+            }
+            showToast("Pengaturan Mode Rahasia H-3 diperbarui!", "success");
+        };
+
+        window.saveVotingDeadline = async function() {
+            const newDeadline = document.getElementById('voting-deadline-input').value;
+            if (!newDeadline) {
+                showToast("Pilih tanggal dan jam penutupan terlebih dahulu!", "error");
+                return;
+            }
+
+            state.settings.votingDeadline = newDeadline;
+            startCountdownTimer();
+
+            if (!isOfflineFallback && currentUser) {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
+                await setDoc(settingsRef, { votingDeadline: newDeadline }, { merge: true });
+            }
+            showToast("Jadwal penutupan voting berhasil diperbarui!", "success");
+        };
+
+        window.saveOpeningSong = async function() {
+            const url = (document.getElementById('opening-song-url')?.value || '').trim();
+            const start = (document.getElementById('opening-song-start')?.value || '').trim();
+            state.settings.openingSongUrl = url;
+            state.settings.openingSongStart = start;
+
+            if (!isOfflineFallback && currentUser) {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
+                await setDoc(settingsRef, { openingSongUrl: url, openingSongStart: start }, { merge: true });
+            }
+            if (!isVotingSectionActive && soundEnabled && hasAutoUnlockedMusic) {
+                playOpeningTheme();
+            }
+            showToast("Lagu pembuka halaman awal berhasil disimpan!", "success");
+        };
+
+        window.handleImageUpload = function(inputEl, targetUrlInputId, previewImgId) {
+            const file = inputEl.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 320;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_SIZE) { height *= MAX_SIZE / width; width = MAX_SIZE; }
+                    } else {
+                        if (height > MAX_SIZE) { width *= MAX_SIZE / height; height = MAX_SIZE; }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById(targetUrlInputId).value = compressedDataUrl;
+                    document.getElementById(previewImgId).src = compressedDataUrl;
+                    showToast("Foto berhasil dikompresi & siap disimpan!", "success");
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.handleSaveCandidate = async function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-candidate-id').value;
+            const name = document.getElementById('cand-name').value.trim();
+            const hub = document.getElementById('cand-hub').value;
+            const photoInput = document.getElementById('cand-photo-url').value.trim();
+            const photo = photoInput || getDefaultAvatar(name);
+            const songTitle = document.getElementById('cand-song-title').value.trim();
+            const songUrl = document.getElementById('cand-song-url').value.trim();
+            const songStart = document.getElementById('cand-song-start').value.trim();
+
+            if (!name) return;
+
+            if (!isOfflineFallback && currentUser) {
+                if (editId) {
+                    const candRef = doc(db, 'artifacts', appId, 'public', 'data', 'candidates', editId);
+                    await updateDoc(candRef, { name, hub, photo, songTitle, songUrl, songStart });
+                    showToast(`Data ${name} berhasil diperbarui!`, "success");
+                } else {
+                    const candCol = collection(db, 'artifacts', appId, 'public', 'data', 'candidates');
+                    await addDoc(candCol, { name, hub, photo, songTitle, songUrl, songStart, votes: 0 });
+                    showToast(`Kandidat ${name} ditambahkan!`, "success");
+                }
+            } else {
+                if (editId) {
+                    const idx = state.candidates.findIndex(c => c.id === editId);
+                    if (idx !== -1) state.candidates[idx] = { ...state.candidates[idx], name, hub, photo, songTitle, songUrl, songStart };
+                } else {
+                    state.candidates.push({ id: 'local-' + Date.now(), name, hub, photo, songTitle, songUrl, songStart, votes: 0 });
+                }
+                renderAll();
+                showToast("Kandidat disimpan (Mode Lokal)!", "success");
+            }
+
+            resetCandidateForm();
+        };
+
+        window.editCandidate = function(id) {
+            const cand = state.candidates.find(c => c.id === id);
+            if (!cand) return;
+
+            document.getElementById('edit-candidate-id').value = cand.id;
+            document.getElementById('cand-name').value = cand.name;
+            document.getElementById('cand-hub').value = cand.hub;
+            document.getElementById('cand-photo-url').value = cand.photo || '';
+            document.getElementById('cand-preview').src = cand.photo || getDefaultAvatar(cand.name);
+            document.getElementById('cand-song-title').value = cand.songTitle || '';
+            document.getElementById('cand-song-url').value = cand.songUrl || '';
+            document.getElementById('cand-song-start').value = cand.songStart || '';
+
+            document.getElementById('candidate-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400"></i> Edit Kandidat: ${escapeHtml(cand.name)}`;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        };
+
+        window.resetCandidateForm = function() {
+            document.getElementById('candidate-form').reset();
+            document.getElementById('edit-candidate-id').value = '';
+            document.getElementById('cand-preview').src = getDefaultAvatar('Teknisi');
+            document.getElementById('candidate-form-title').innerHTML = `<i class="fa-solid fa-user-plus text-amber-400"></i> Tambah Kandidat Baru`;
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        };
+
+        window.deleteCandidate = function(id, name) {
+            openConfirmModal(
+                "Hapus Kandidat",
+                `Apakah Anda yakin ingin menghapus kandidat "${name}" dari daftar voting?`,
+                async () => {
+                    if (!isOfflineFallback && currentUser) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', id));
+                    } else {
+                        state.candidates = state.candidates.filter(c => c.id !== id);
+                        renderAll();
+                    }
+                    showToast(`Kandidat ${name} dihapus.`, "info");
+                },
+                true
+            );
+        };
+
+        function renderAdminCandidatesList() {
+            const container = document.getElementById('admin-candidates-list');
+            document.getElementById('admin-cand-count').textContent = state.candidates.length;
+
+            container.innerHTML = state.candidates.map(c => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${escapeHtml(c.photo || getDefaultAvatar(c.name))}" onerror="this.src='${getDefaultAvatar(c.name)}'" class="w-11 h-11 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-white truncate">${escapeHtml(c.name)}</p>
+                            <p class="text-xs text-slate-400">Hub ${escapeHtml(c.hub)} • <span class="text-amber-400 font-semibold">${c.votes || 0} suara</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editCandidate('${c.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-400 transition-colors" title="Edit">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                        <button type="button" onclick="deleteCandidate('${c.id}', '${escapeHtml(c.name)}')" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 transition-colors" title="Hapus">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.handleSaveTLWinners = async function(e) {
+            e.preventDefault();
+            state.settings.tergacor = {
+                name: document.getElementById('tl-tergacor-name').value.trim(),
+                hub: document.getElementById('tl-tergacor-hub').value,
+                photo: document.getElementById('tl-tergacor-photo').value.trim() || getDefaultAvatar(document.getElementById('tl-tergacor-name').value),
+                desc: document.getElementById('tl-tergacor-desc').value.trim()
+            };
+
+            state.settings.hubTerbaik = {
+                name: document.getElementById('tl-hub-name').value,
+                lead: document.getElementById('tl-hub-lead').value.trim(),
+                photo: document.getElementById('tl-hub-photo').value.trim() || getDefaultAvatar(document.getElementById('tl-hub-name').value),
+                desc: document.getElementById('tl-hub-desc').value.trim()
+            };
+
+            renderVisibilityAndTL();
+
+            if (!isOfflineFallback && currentUser) {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
+                await setDoc(settingsRef, state.settings, { merge: true });
+            }
+            showToast("Pemenang Pilihan Team Leader berhasil diperbarui!", "success");
+        };
+
+        function renderAdminVoteLogs() {
+            const tbody = document.getElementById('vote-logs-tbody');
+            document.getElementById('vote-logs-count').textContent = state.voteLogs.length;
+
+            if (state.voteLogs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">Belum ada riwayat voting masuk.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = state.voteLogs.map(log => {
+                const timeStr = log.timestamp ? new Date(log.timestamp).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+                return `
+                    <tr>
+                        <td class="px-4 py-2.5 font-mono text-amber-300">${escapeHtml(log.ip || '-')}</td>
+                        <td class="px-4 py-2.5 font-mono text-slate-400">${escapeHtml(log.deviceId || '-')}</td>
+                        <td class="px-4 py-2.5 font-semibold text-white">${escapeHtml(log.candidateName || '-')} (${escapeHtml(log.hub || '-')})</td>
+                        <td class="px-4 py-2.5 text-slate-400">${timeStr}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.exportVotingExcel = function() {
+            const sorted = [...state.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            const totalVotes = sorted.reduce((sum, c) => sum + (c.votes || 0), 0);
+
+            const rekapRows = sorted.map((c, idx) => ({
+                'Peringkat': idx + 1,
+                'Nama Teknisi': c.name,
+                'Asal Hub': c.hub,
+                'Total Suara': c.votes || 0,
+                'Persentase (%)': totalVotes > 0 ? Number((((c.votes || 0) / totalVotes) * 100).toFixed(1)) : 0,
+                'Judul Lagu Tema': c.songTitle || '-',
+                'Link YouTube': c.songUrl || '-'
+            }));
+
+            const logRows = state.voteLogs.map((log, idx) => ({
+                'No': idx + 1,
+                'IP Publik': log.ip || '-',
+                'Device ID': log.deviceId || '-',
+                'Kandidat Dipilih': log.candidateName || '-',
+                'Hub': log.hub || '-',
+                'Waktu Voting': log.timestamp ? new Date(log.timestamp).toLocaleString('id-ID') : '-'
+            }));
+
+            const tlRows = [
+                {
+                    'Kategori': 'Teknisi Tergacor 2026',
+                    'Pemenang': state.settings.tergacor?.name || '-',
+                    'Hub / Keterangan': state.settings.tergacor?.hub || '-',
+                    'Pencapaian': state.settings.tergacor?.desc || '-'
+                },
+                {
+                    'Kategori': 'Hub Terbaik 2026',
+                    'Pemenang': state.settings.hubTerbaik?.name || '-',
+                    'Hub / Keterangan': state.settings.hubTerbaik?.lead || '-',
+                    'Pencapaian': state.settings.hubTerbaik?.desc || '-'
+                }
+            ];
+
+            if (typeof XLSX !== 'undefined') {
+                const wb = XLSX.utils.book_new();
+                const wsRekap = XLSX.utils.json_to_sheet(rekapRows.length ? rekapRows : [{ Info: 'Belum ada kandidat' }]);
+                const wsLogs = XLSX.utils.json_to_sheet(logRows.length ? logRows : [{ Info: 'Belum ada log voting' }]);
+                const wsTL = XLSX.utils.json_to_sheet(tlRows);
+
+                XLSX.utils.book_append_sheet(wb, wsRekap, 'Rekap Voting');
+                XLSX.utils.book_append_sheet(wb, wsLogs, 'Log IP & Perangkat');
+                XLSX.utils.book_append_sheet(wb, wsTL, 'Pilihan Team Leader');
+
+                const dateTag = new Date().toISOString().slice(0, 10);
+                XLSX.writeFile(wb, `Database_Hasil_Voting_Si_Paling_2026_${dateTag}.xlsx`);
+                showToast("File Excel hasil voting berhasil diunduh!", "success");
+            } else {
+                // CSV fallback if SheetJS CDN unavailable
+                const headers = ['Peringkat', 'Nama Teknisi', 'Asal Hub', 'Total Suara', 'Persentase (%)'];
+                const csvLines = [
+                    headers.join(','),
+                    ...rekapRows.map(r => [r['Peringkat'], `"${r['Nama Teknisi']}"`, `"${r['Asal Hub']}"`, r['Total Suara'], r['Persentase (%)']].join(','))
+                ];
+                const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Database_Hasil_Voting_Si_Paling_2026.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast("File CSV hasil voting berhasil diunduh!", "success");
+            }
+        };
+
+        window.confirmResetVoting = function() {
+            openConfirmModal(
+                "Reset Seluruh Voting?",
+                "Semua jumlah suara kandidat akan dikembalikan ke 0 dan seluruh log IP/perangkat akan dihapus sehingga semua orang bisa voting ulang.",
+                async () => {
+                    try { localStorage.removeItem('timc_2026_voted_record'); } catch (e) {}
+
+                    if (!isOfflineFallback && currentUser) {
+                        for (const cand of state.candidates) {
+                            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', cand.id), { votes: 0 });
+                        }
+                        const logsSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'vote_logs'));
+                        for (const d of logsSnap.docs) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vote_logs', d.id));
+                        }
+                    } else {
+                        state.candidates.forEach(c => c.votes = 0);
+                        state.voteLogs = [];
+                        checkIfAlreadyVoted();
+                        renderAll();
+                    }
+                    showToast("Seluruh suara dan log IP berhasil di-reset ke 0!", "success");
+                },
+                true
+            );
+        };
+
+        // =====================================================================
+        // 6. HELPER & UI UTILITIES
+        // =====================================================================
+        function getDefaultAvatar(name) {
+            return `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'Tim C')}&background=1e293b&color=fbbf24&size=256&bold=true`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function openConfirmModal(title, message, onConfirm, isDanger = false) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const header = document.getElementById('confirm-icon-header');
+            const yesBtn = document.getElementById('confirm-yes-btn');
+
+            if (isDanger) {
+                header.className = "flex items-center gap-3 text-rose-400";
+                header.querySelector('i').className = "fa-solid fa-triangle-exclamation text-2xl";
+                yesBtn.className = "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold";
+            } else {
+                header.className = "flex items-center gap-3 text-amber-400";
+                header.querySelector('i').className = "fa-solid fa-circle-question text-2xl";
+                yesBtn.className = "px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 text-xs font-bold";
+            }
+
+            yesBtn.onclick = async () => {
+                closeModal('custom-confirm-modal');
+                await onConfirm();
+            };
+            document.getElementById('custom-confirm-modal').classList.remove('hidden');
+        }
+
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                info: 'bg-slate-900/95 border-amber-500/40 text-slate-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-circle-info text-amber-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        };
+
+        // Close modals on Escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['candidate-detail-modal', 'pin-modal', 'custom-confirm-modal', 'admin-panel-modal'].forEach(closeModal);
+            }
+        });
+
+        // Auto-hide Navbar on scroll down, show on scroll up
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (!header) return;
+            const currentY = window.scrollY;
+            if (currentY > 64 && currentY > lastScrollY) {
+                header.classList.add('-translate-y-full');
+            } else {
+                header.classList.remove('-translate-y-full');
+            }
+            lastScrollY = currentY <= 0 ? 0 : currentY;
+        }, { passive: true });
+
+        // Boot App
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
