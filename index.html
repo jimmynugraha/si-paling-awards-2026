@@ -1738,10 +1738,38 @@
             }
         }
 
+        function saveLocalStateToStorage() {
+            if (!isOfflineFallback) return;
+            try {
+                localStorage.setItem('timc_2026_local_candidates', JSON.stringify(state.candidates));
+                localStorage.setItem('timc_2026_local_settings', JSON.stringify(state.settings));
+                localStorage.setItem('timc_2026_local_logs', JSON.stringify(state.voteLogs));
+            } catch (e) {}
+        }
+
         function enableOfflineDemoMode() {
             isOfflineFallback = true;
             updateConnectionStatus(false, "Mode Lokal (Preview)");
-            state.candidates = INITIAL_DUMMY_CANDIDATES.map((c, idx) => ({ id: 'local-' + idx, ...c }));
+            try {
+                const savedCands = localStorage.getItem('timc_2026_local_candidates');
+                const savedSettings = localStorage.getItem('timc_2026_local_settings');
+                const savedLogs = localStorage.getItem('timc_2026_local_logs');
+
+                state.candidates = savedCands
+                    ? JSON.parse(savedCands)
+                    : INITIAL_DUMMY_CANDIDATES.map((c, idx) => ({ id: 'local-' + idx, ...c }));
+
+                if (savedSettings) {
+                    state.settings = { ...state.settings, ...JSON.parse(savedSettings) };
+                }
+                if (savedLogs) {
+                    state.voteLogs = JSON.parse(savedLogs);
+                }
+            } catch (e) {
+                state.candidates = INITIAL_DUMMY_CANDIDATES.map((c, idx) => ({ id: 'local-' + idx, ...c }));
+            }
+            startCountdownTimer();
+            checkIfAlreadyVoted();
             renderAll();
         }
 
@@ -1930,6 +1958,7 @@
                 renderHubStats();
             }
             attachTiltEffects();
+            saveLocalStateToStorage();
         }
 
         function renderHeroStats() {
@@ -2530,6 +2559,8 @@
             if (!isOfflineFallback && currentUser) {
                 const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
                 await setDoc(settingsRef, { votingDeadline: newDeadline }, { merge: true });
+            } else {
+                saveLocalStateToStorage();
             }
             showToast("Jadwal penutupan voting berhasil diperbarui!", "success");
         };
@@ -2543,6 +2574,8 @@
             if (!isOfflineFallback && currentUser) {
                 const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
                 await setDoc(settingsRef, { openingSongUrl: url, openingSongStart: start }, { merge: true });
+            } else {
+                saveLocalStateToStorage();
             }
             if (!isVotingSectionActive && soundEnabled && hasAutoUnlockedMusic) {
                 playOpeningTheme();
@@ -2709,6 +2742,8 @@
             if (!isOfflineFallback && currentUser) {
                 const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'event_settings', 'config');
                 await setDoc(settingsRef, state.settings, { merge: true });
+            } else {
+                saveLocalStateToStorage();
             }
             showToast("Pemenang Pilihan Team Leader berhasil diperbarui!", "success");
         };
