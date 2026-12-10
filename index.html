@@ -758,6 +758,19 @@
                             </div>
                         </div>
 
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1">
+                                    <i class="fa-solid fa-fire text-amber-400 mr-1"></i> Tambahan Suara Manual (Podium / Ramai)
+                                </label>
+                                <input type="number" id="cand-manual-votes" min="0" value="0" placeholder="0"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div class="text-[11px] text-slate-400 bg-slate-900/60 border border-slate-800 rounded-xl p-3 leading-relaxed">
+                                Angka ini hanya menambah tampilan di Podium & kartu untuk meramaikan suasana. <strong class="text-emerald-400">Suara asli database</strong> tetap tercatat terpisah untuk penentuan pemenang akhir.
+                            </div>
+                        </div>
+
                         <div class="flex items-center justify-between pt-2">
                             <div class="flex items-center gap-3">
                                 <img id="cand-preview" src="https://ui-avatars.com/api/?name=Teknisi&background=1e293b&color=fbbf24" alt="Preview" class="w-12 h-12 rounded-xl object-cover border border-slate-700">
@@ -1559,10 +1572,14 @@
             }
         };
 
+        function getDisplayVotes(cand) {
+            return (cand?.votes || 0) + (cand?.manualVotes || 0);
+        }
+
         function getOrderedCandidates() {
             const list = [...state.candidates];
             if (!state.settings.hidePodiumH3) {
-                list.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+                list.sort((a, b) => getDisplayVotes(b) - getDisplayVotes(a));
             }
             return list;
         }
@@ -1888,7 +1905,7 @@
             onSnapshot(candCol, (snapshot) => {
                 const list = [];
                 snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
-                list.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+                list.sort((a, b) => getDisplayVotes(b) - getDisplayVotes(a));
                 state.candidates = list;
                 renderAll();
             }, (err) => console.error("Candidates snapshot error:", err));
@@ -2279,8 +2296,8 @@
         }
 
         function renderPodium() {
-            const sorted = [...state.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
-            const totalAllVotes = sorted.reduce((sum, item) => sum + (item.votes || 0), 0);
+            const sorted = [...state.candidates].sort((a, b) => getDisplayVotes(b) - getDisplayVotes(a));
+            const totalAllVotes = sorted.reduce((sum, item) => sum + getDisplayVotes(item), 0);
             const getPct = (v) => totalAllVotes > 0 ? Math.round(((v || 0) / totalAllVotes) * 100) : 0;
 
             const top1 = sorted[0];
@@ -2303,10 +2320,10 @@
                     <h3 class="font-display font-bold text-xs sm:text-xl text-[#F4F1EA] text-center line-clamp-1 w-full px-1 group-hover:text-[#E5C158] transition-colors">${escapeHtml(top1.name)}</h3>
                     <span class="text-[10px] sm:text-xs text-[#E5C158]/90 font-medium mb-2 sm:mb-3 truncate max-w-full">Hub ${escapeHtml(top1.hub)}</span>
                     <div class="w-full h-24 sm:h-44 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-t from-[#E5C158]/20 via-[#E5C158]/10 to-[#E5C158]/25 border-t-2 border-x border-[#E5C158]/50 flex flex-col items-center justify-center p-2 sm:p-4 gold-glow">
-                        <span class="text-lg sm:text-3xl font-display font-extrabold text-[#E5C158]">${top1.votes || 0}</span>
-                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-300 font-semibold text-center">${getPct(top1.votes)}%</span>
+                        <span class="text-lg sm:text-3xl font-display font-extrabold text-[#E5C158]">${getDisplayVotes(top1)}</span>
+                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-300 font-semibold text-center">${getPct(getDisplayVotes(top1))}%</span>
                         <div class="w-4/5 sm:w-3/4 h-1 sm:h-1.5 rounded-full bg-zinc-950/70 mt-1.5 sm:mt-2.5 overflow-hidden">
-                            <div class="h-full bg-[#E5C158] rounded-full" style="width: ${getPct(top1.votes)}%"></div>
+                            <div class="h-full bg-[#E5C158] rounded-full" style="width: ${getPct(getDisplayVotes(top1))}%"></div>
                         </div>
                     </div>
                 </div>
@@ -2325,10 +2342,10 @@
                     <h3 class="font-display font-bold text-xs sm:text-lg text-[#F4F1EA] text-center line-clamp-1 w-full px-1 group-hover:text-zinc-200 transition-colors">${escapeHtml(top2.name)}</h3>
                     <span class="text-[10px] sm:text-xs text-zinc-400 font-medium mb-2 sm:mb-3 truncate max-w-full">Hub ${escapeHtml(top2.hub)}</span>
                     <div class="w-full h-20 sm:h-32 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-t from-zinc-400/15 to-zinc-300/20 border-t-2 border-x border-zinc-300/40 flex flex-col items-center justify-center p-2 sm:p-4 silver-glow">
-                        <span class="text-base sm:text-2xl font-display font-extrabold text-zinc-200">${top2.votes || 0}</span>
-                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-400 font-semibold text-center">${getPct(top2.votes)}%</span>
+                        <span class="text-base sm:text-2xl font-display font-extrabold text-zinc-200">${getDisplayVotes(top2)}</span>
+                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-400 font-semibold text-center">${getPct(getDisplayVotes(top2))}%</span>
                         <div class="w-4/5 sm:w-3/4 h-1 sm:h-1.5 rounded-full bg-zinc-950/70 mt-1.5 sm:mt-2 overflow-hidden">
-                            <div class="h-full bg-zinc-300 rounded-full" style="width: ${getPct(top2.votes)}%"></div>
+                            <div class="h-full bg-zinc-300 rounded-full" style="width: ${getPct(getDisplayVotes(top2))}%"></div>
                         </div>
                     </div>
                 </div>
@@ -2347,10 +2364,10 @@
                     <h3 class="font-display font-bold text-xs sm:text-lg text-[#F4F1EA] text-center line-clamp-1 w-full px-1 group-hover:text-[#e09f72] transition-colors">${escapeHtml(top3.name)}</h3>
                     <span class="text-[10px] sm:text-xs text-[#C87D4B] font-medium mb-2 sm:mb-3 truncate max-w-full">Hub ${escapeHtml(top3.hub)}</span>
                     <div class="w-full h-16 sm:h-28 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-t from-[#C87D4B]/15 to-[#C87D4B]/20 border-t-2 border-x border-[#C87D4B]/40 flex flex-col items-center justify-center p-2 sm:p-4 bronze-glow">
-                        <span class="text-base sm:text-2xl font-display font-extrabold text-[#e09f72]">${top3.votes || 0}</span>
-                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-400 font-semibold text-center">${getPct(top3.votes)}%</span>
+                        <span class="text-base sm:text-2xl font-display font-extrabold text-[#e09f72]">${getDisplayVotes(top3)}</span>
+                        <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-400 font-semibold text-center">${getPct(getDisplayVotes(top3))}%</span>
                         <div class="w-4/5 sm:w-3/4 h-1 sm:h-1.5 rounded-full bg-zinc-950/70 mt-1.5 sm:mt-2 overflow-hidden">
-                            <div class="h-full bg-[#C87D4B] rounded-full" style="width: ${getPct(top3.votes)}%"></div>
+                            <div class="h-full bg-[#C87D4B] rounded-full" style="width: ${getPct(getDisplayVotes(top3))}%"></div>
                         </div>
                     </div>
                 </div>
@@ -2358,8 +2375,8 @@
         }
 
         window.openCandidateDetail = function(candidateId) {
-            const sorted = [...state.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
-            const totalVotes = sorted.reduce((sum, c) => sum + (c.votes || 0), 0);
+            const sorted = [...state.candidates].sort((a, b) => getDisplayVotes(b) - getDisplayVotes(a));
+            const totalVotes = sorted.reduce((sum, c) => sum + getDisplayVotes(c), 0);
             const rankIdx = sorted.findIndex(c => c.id === candidateId);
             const cand = sorted[rankIdx];
             if (!cand) return;
@@ -2378,8 +2395,9 @@
                 rankBadge.classList.remove('hidden');
                 rankBadge.textContent = `Peringkat #${rankIdx + 1}`;
                 statsBox.classList.remove('hidden');
-                const pct = totalVotes > 0 ? Math.round(((cand.votes || 0) / totalVotes) * 100) : 0;
-                document.getElementById('detail-cand-votes').textContent = `${cand.votes || 0} Suara (${pct}%)`;
+                const dispVotes = getDisplayVotes(cand);
+                const pct = totalVotes > 0 ? Math.round((dispVotes / totalVotes) * 100) : 0;
+                document.getElementById('detail-cand-votes').textContent = `${dispVotes} Suara (${pct}%)`;
                 document.getElementById('detail-cand-bar').style.width = `${pct}%`;
             }
 
@@ -2483,7 +2501,7 @@
             }
 
             if (deckIndex >= list.length) deckIndex = 0;
-            const totalAllVotes = list.reduce((sum, c) => sum + (c.votes || 0), 0);
+            const totalAllVotes = list.reduce((sum, c) => sum + getDisplayVotes(c), 0);
 
             // Render up to 3 stacked cards (back-to-front so top card is last in DOM)
             const visibleCount = Math.min(3, list.length);
@@ -2494,7 +2512,8 @@
                 const cand = list[idx];
                 const isTop = offset === 0;
                 const isMyChoice = state.voter.hasVoted && state.voter.votedCandidateId === cand.id;
-                const pct = totalAllVotes > 0 ? Math.round(((cand.votes || 0) / totalAllVotes) * 100) : 0;
+                const dispVotes = getDisplayVotes(cand);
+                const pct = totalAllVotes > 0 ? Math.round((dispVotes / totalAllVotes) * 100) : 0;
 
                 const scale = 1 - offset * 0.05;
                 const translateY = offset * 12;
@@ -2502,7 +2521,7 @@
 
                 const voteBadge = state.settings.hidePodiumH3
                     ? `<span class="text-xs font-medium text-zinc-300"><i class="fa-solid fa-eye-slash mr-1"></i>Rahasia H-3</span>`
-                    : `<span class="text-xs font-bold text-[#E5C158]">${cand.votes || 0} Suara (${pct}%)</span>`;
+                    : `<span class="text-xs font-bold text-[#E5C158]">${dispVotes} Suara (${pct}%)</span>`;
 
                 const rankPill = !state.settings.hidePodiumH3 && idx < 3
                     ? `<span class="px-2.5 py-1 rounded-lg bg-[#E5C158] text-zinc-950 text-xs font-extrabold">#${idx + 1}</span>`
@@ -2785,25 +2804,26 @@
             const songTitle = document.getElementById('cand-song-title').value.trim();
             const songUrl = document.getElementById('cand-song-url').value.trim();
             const songStart = document.getElementById('cand-song-start').value.trim();
+            const manualVotes = Math.max(0, parseInt(document.getElementById('cand-manual-votes').value, 10) || 0);
 
             if (!name) return;
 
             if (!isOfflineFallback && currentUser) {
                 if (editId) {
                     const candRef = doc(db, 'artifacts', appId, 'public', 'data', 'candidates', editId);
-                    await updateDoc(candRef, { name, hub, photo, songTitle, songUrl, songStart });
+                    await updateDoc(candRef, { name, hub, photo, songTitle, songUrl, songStart, manualVotes });
                     showToast(`Data ${name} berhasil diperbarui!`, "success");
                 } else {
                     const candCol = collection(db, 'artifacts', appId, 'public', 'data', 'candidates');
-                    await addDoc(candCol, { name, hub, photo, songTitle, songUrl, songStart, votes: 0 });
+                    await addDoc(candCol, { name, hub, photo, songTitle, songUrl, songStart, manualVotes, votes: 0 });
                     showToast(`Kandidat ${name} ditambahkan!`, "success");
                 }
             } else {
                 if (editId) {
                     const idx = state.candidates.findIndex(c => c.id === editId);
-                    if (idx !== -1) state.candidates[idx] = { ...state.candidates[idx], name, hub, photo, songTitle, songUrl, songStart };
+                    if (idx !== -1) state.candidates[idx] = { ...state.candidates[idx], name, hub, photo, songTitle, songUrl, songStart, manualVotes };
                 } else {
-                    state.candidates.push({ id: 'local-' + Date.now(), name, hub, photo, songTitle, songUrl, songStart, votes: 0 });
+                    state.candidates.push({ id: 'local-' + Date.now(), name, hub, photo, songTitle, songUrl, songStart, manualVotes, votes: 0 });
                 }
                 renderAll();
                 showToast("Kandidat disimpan (Mode Lokal)!", "success");
@@ -2824,6 +2844,7 @@
             document.getElementById('cand-song-title').value = cand.songTitle || '';
             document.getElementById('cand-song-url').value = cand.songUrl || '';
             document.getElementById('cand-song-start').value = cand.songStart || '';
+            document.getElementById('cand-manual-votes').value = cand.manualVotes || 0;
 
             document.getElementById('candidate-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400"></i> Edit Kandidat: ${escapeHtml(cand.name)}`;
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
@@ -2854,25 +2875,54 @@
             );
         };
 
+        window.updateManualVotes = async function(candId) {
+            const inputEl = document.getElementById('manual-input-' + candId);
+            if (!inputEl) return;
+            const manualVotes = Math.max(0, parseInt(inputEl.value, 10) || 0);
+
+            if (!isOfflineFallback && currentUser) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', candId), { manualVotes });
+            } else {
+                const cand = state.candidates.find(c => c.id === candId);
+                if (cand) cand.manualVotes = manualVotes;
+                renderAll();
+            }
+            showToast(`Tambahan manual diatur ke +${manualVotes} suara!`, "success");
+        };
+
         function renderAdminCandidatesList() {
             const container = document.getElementById('admin-candidates-list');
             document.getElementById('admin-cand-count').textContent = state.candidates.length;
 
             container.innerHTML = state.candidates.map(c => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <img src="${escapeHtml(c.photo || getDefaultAvatar(c.name))}" onerror="this.src='${getDefaultAvatar(c.name)}'" class="w-11 h-11 rounded-xl object-cover shrink-0">
-                        <div class="min-w-0">
-                            <p class="font-bold text-sm text-white truncate">${escapeHtml(c.name)}</p>
-                            <p class="text-xs text-slate-400">Hub ${escapeHtml(c.hub)} • <span class="text-amber-400 font-semibold">${c.votes || 0} suara</span></p>
+                <div class="flex flex-col gap-2.5 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${escapeHtml(c.photo || getDefaultAvatar(c.name))}" onerror="this.src='${getDefaultAvatar(c.name)}'" class="w-11 h-11 rounded-xl object-cover shrink-0">
+                            <div class="min-w-0">
+                                <p class="font-bold text-sm text-white truncate">${escapeHtml(c.name)}</p>
+                                <p class="text-[11px] text-slate-400">
+                                    Hub ${escapeHtml(c.hub)} •
+                                    <span class="text-emerald-400 font-semibold">${c.votes || 0} asli</span>
+                                    ${(c.manualVotes || 0) > 0 ? `<span class="text-amber-400 font-semibold"> + ${c.manualVotes} manual = ${getDisplayVotes(c)} tampil</span>` : ''}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="editCandidate('${c.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-400 transition-colors" title="Edit">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                            <button type="button" onclick="deleteCandidate('${c.id}', '${escapeHtml(c.name)}')" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 transition-colors" title="Hapus">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="editCandidate('${c.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-400 transition-colors" title="Edit">
-                            <i class="fa-solid fa-pen text-xs"></i>
-                        </button>
-                        <button type="button" onclick="deleteCandidate('${c.id}', '${escapeHtml(c.name)}')" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 transition-colors" title="Hapus">
-                            <i class="fa-solid fa-trash text-xs"></i>
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-800/80">
+                        <span class="text-[11px] text-slate-400 shrink-0"><i class="fa-solid fa-fire text-amber-400 mr-1"></i>Boost Manual:</span>
+                        <input type="number" id="manual-input-${c.id}" min="0" value="${c.manualVotes || 0}"
+                            class="w-20 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-amber-500">
+                        <button type="button" onclick="updateManualVotes('${c.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-amber-300 text-[11px] font-bold transition-colors">
+                            Simpan
                         </button>
                     </div>
                 </div>
@@ -2929,15 +2979,17 @@
         }
 
         window.exportVotingExcel = function() {
-            const sorted = [...state.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
-            const totalVotes = sorted.reduce((sum, c) => sum + (c.votes || 0), 0);
+            const sortedReal = [...state.candidates].sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            const totalRealVotes = sortedReal.reduce((sum, c) => sum + (c.votes || 0), 0);
 
-            const rekapRows = sorted.map((c, idx) => ({
-                'Peringkat': idx + 1,
+            const rekapRows = sortedReal.map((c, idx) => ({
+                'Peringkat Asli': idx + 1,
                 'Nama Teknisi': c.name,
                 'Asal Hub': c.hub,
-                'Total Suara': c.votes || 0,
-                'Persentase (%)': totalVotes > 0 ? Number((((c.votes || 0) / totalVotes) * 100).toFixed(1)) : 0,
+                'Suara Asli (Database)': c.votes || 0,
+                'Tambahan Manual (Podium)': c.manualVotes || 0,
+                'Total Tampil di Web': getDisplayVotes(c),
+                'Persentase Suara Asli (%)': totalRealVotes > 0 ? Number((((c.votes || 0) / totalRealVotes) * 100).toFixed(1)) : 0,
                 'Judul Lagu Tema': c.songTitle || '-',
                 'Link YouTube': c.songUrl || '-'
             }));
@@ -3006,14 +3058,14 @@
 
                     if (!isOfflineFallback && currentUser) {
                         for (const cand of state.candidates) {
-                            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', cand.id), { votes: 0 });
+                            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'candidates', cand.id), { votes: 0, manualVotes: 0 });
                         }
                         const logsSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'vote_logs'));
                         for (const d of logsSnap.docs) {
                             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vote_logs', d.id));
                         }
                     } else {
-                        state.candidates.forEach(c => c.votes = 0);
+                        state.candidates.forEach(c => { c.votes = 0; c.manualVotes = 0; });
                         state.voteLogs = [];
                         checkIfAlreadyVoted();
                         renderAll();
